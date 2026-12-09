@@ -48,6 +48,10 @@ AMBIANCES = {
     "olive":  dict(fond=C["olive"], titre=C["blanc"], texte=C["pierre"], accent=C["or_clair"], logo="clair"),
     "mer":    dict(fond=C["mer"], titre=C["blanc"], texte=C["pierre"], accent=C["or_clair"], logo="clair"),
     "blanc":  dict(fond=C["blanc"], titre=C["marine"], texte=C["encre"], accent=C["or"], logo="couleur"),
+    # Marine profond (09/12/2026, demande d'Amine : le « mer » est trop terne) :
+    # dégradé vertical marine -> nuit de la charte, accents or clair.
+    "marine_profond": dict(fond=hx("1F3150"), fond_bas=hx("0B1524"), titre=C["blanc"], texte=C["pierre"],
+                           accent=C["or_clair"], logo="clair"),
 }
 
 # ---------------------------------------------------------------- polices
@@ -290,6 +294,12 @@ def masque_arche(w, h):
 # ---------------------------------------------------------------- gabarits
 def toile(ambiance):
     A = AMBIANCES[ambiance]
+    if A.get("fond_bas"):
+        y = np.linspace(0, 1, H)[:, None, None] ** 0.9
+        fond = np.array(A["fond"])[None, None, :] * (1 - y) + np.array(A["fond_bas"])[None, None, :] * y
+        fond = np.broadcast_to(fond, (H, W, 3)).astype(np.uint8)
+        img = Image.fromarray(fond).convert("RGBA")
+        return img, ImageDraw.Draw(img), A
     img = Image.new("RGBA", (W, H), A["fond"] + (255,))
     return img, ImageDraw.Draw(img), A
 
@@ -547,7 +557,24 @@ def g_etapes(s, i, n, opts):
     # Bandeau photo optionnel en haut de l'étape : le texte reste sur fond clair,
     # donc parfaitement lisible (procédure §4 I).
     hb = 0
-    if s.get("photo"):
+    if s.get("photo") and opts.get("photo_fondue"):
+        # Photo aux couleurs d'origine, fondue dans le fond (pas de coupure nette) — 09/12/2026.
+        hb = 640
+        ph = recadrer(ouvrir_photo(s["photo"]), W, hb, *s.get("focus", (0.5, 0.5))).convert("RGB")
+        fondo = np.asarray(img.convert("RGB")).astype(np.float32)[:hb]
+        a = np.asarray(ph).astype(np.float32)
+        yy = np.linspace(0, 1, hb)[:, None, None]
+        xx = np.linspace(0, 1, W)[None, :, None]
+        t = np.clip((yy - 0.25) / 0.75, 0, 1)
+        opac = 1 - t * t * (3 - 2 * t)                                 # fondu doux (smoothstep), sans ligne
+        opac = opac * (1 - 0.35 * np.clip((0.40 - xx) / 0.40, 0, 1))  # léger voile à gauche pour le chiffre
+        mix = a * opac + fondo * (1 - opac)
+        img.paste(Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)), (0, 0))
+        d = ImageDraw.Draw(img)
+        if num:
+            d.text((M - 10, 60), num, font=police("titre", 300), fill=C["or_clair"])
+        hb = 430
+    elif s.get("photo"):
         hb = 300 if s.get("infographie") else 430
         ph = traitement_charte(recadrer(ouvrir_photo(s["photo"]), W, hb, *s.get("focus", (0.5, 0.5))))
         a = np.asarray(ph).astype(np.float32) / 255.0

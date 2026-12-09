@@ -7,7 +7,8 @@
  "format": "carrousel",
  "gabarit": "etapes",
  "options": {
-  "ambiance": "mer"
+  "ambiance": "marine_profond",
+  "photo_fondue": true
  },
  "cadre": "Outil à garder : 4 questions à se poser avant de lancer un projet en Algérie depuis l'étranger",
  "levier": "Réciprocité (outil utile même sans nous connaître) ; situation nommée pour un inconnu",
@@ -81,5 +82,5 @@
    "action": "Écrivez-nous PROJET en message privé"
   }
  ],
- "notes": "Refonte du 09/12/2026 (demande d'Amine : post incompréhensible pour un inconnu). Le post parlait de notre appel découverte ; il devient un outil pour le spectateur. Couverture épurée (accroche A). Ancienne version : commit précédent."
+ "notes": "Refonte du 09/12/2026 (demande d'Amine : post incompréhensible pour un inconnu). Le post parlait de notre appel découverte ; il devient un outil pour le spectateur. Couverture épurée (accroche A). Ancienne version : commit précédent. 09/12 (2e passage, demande d'Amine) : fond marine profond en dégradé au lieu du « mer » terne ; photos des slides 3 et 5 aux couleurs d'origine, fondues dans le fond (plus de coupure nette)."
 }
