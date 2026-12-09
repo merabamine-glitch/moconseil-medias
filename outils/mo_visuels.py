@@ -722,7 +722,7 @@ def g_pleine_photo(s, i, n, opts):
     img = ph.convert("RGBA")
     d = ImageDraw.Draw(img)
     A = dict(AMBIANCES["nuit"], accent=C["or_clair"], titre=C["blanc"], texte=C["pierre"])
-    poser(img, titre_texte(s, A, True, t_couv=74), SUR + 200, H - SUR - 10, "bas")
+    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), SUR + 200, H - SUR - 10, "bas")
     logo(img, M, 70, 150, "clair")
     compteur(d, i, n, C["pierre"])
     if n > 1 and i == 1:
