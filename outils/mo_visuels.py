@@ -52,6 +52,9 @@ AMBIANCES = {
     # dégradé vertical marine -> nuit de la charte, accents or clair.
     "marine_profond": dict(fond=hx("1F3150"), fond_bas=hx("0B1524"), titre=C["blanc"], texte=C["pierre"],
                            accent=C["or_clair"], logo="clair"),
+    # Olive profond (10/12/2026) : même principe que marine_profond, pour varier sans quitter la charte.
+    "olive_profond": dict(fond=hx("46543B"), fond_bas=hx("131A11"), titre=C["blanc"], texte=C["pierre"],
+                          accent=C["or_clair"], logo="clair"),
 }
 
 # ---------------------------------------------------------------- polices
@@ -292,6 +295,24 @@ def masque_arche(w, h):
     return m
 
 # ---------------------------------------------------------------- gabarits
+def fondre_photo(img, chemin, focus=(0.5, 0.5), hb=640, voile_gauche=0.0, debut=0.25):
+    """Photo aux couleurs d'origine posée en haut de la slide et fondue dans le fond,
+    sans aucune coupure nette (règle d'Amine du 09/12/2026, confirmée le 10/12/2026).
+    Aucun traitement de couleur : la photo reste telle quelle."""
+    ph = recadrer(ouvrir_photo(chemin), W, hb, *focus).convert("RGB")
+    fond = np.asarray(img.convert("RGB")).astype(np.float32)[:hb]
+    a = np.asarray(ph).astype(np.float32)
+    yy = np.linspace(0, 1, hb)[:, None, None]
+    xx = np.linspace(0, 1, W)[None, :, None]
+    t = np.clip((yy - debut) / (1 - debut), 0, 1)
+    opac = 1 - t * t * (3 - 2 * t)
+    if voile_gauche:
+        opac = opac * (1 - voile_gauche * np.clip((0.40 - xx) / 0.40, 0, 1))
+    mix = a * opac + fond * (1 - opac)
+    base = img.convert("RGBA")
+    base.paste(Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)).convert("RGBA"), (0, 0))
+    return base
+
 def toile(ambiance):
     A = AMBIANCES[ambiance]
     if A.get("fond_bas"):
@@ -349,11 +370,11 @@ def cta_final(img, d, A, s):
     y_haut = 140
     if s.get("photo"):
         # bandeau photo optionnel en haut de la dernière slide (règle du 04/11/2026 : un visuel sur chaque slide)
-        hb = 400
-        ph = traitement_charte(recadrer(ouvrir_photo(s["photo"]), W, hb, *s.get("focus", (0.5, 0.5))))
-        img.paste(ph.convert("RGBA"), (0, 0))
-        d.rectangle([0, hb - 5, W, hb], fill=A["accent"])
-        y_haut = hb + 50
+        # 10/12/2026 : photo aux couleurs d'origine, fondue dans le fond (plus de bandeau traité ni de filet).
+        hb = 560
+        img.alpha_composite(fondre_photo(img, s["photo"], s.get("focus", (0.5, 0.5)), hb))
+        d = ImageDraw.Draw(img)
+        y_haut = hb - 150
     poser(img, dessin, y_haut, H - 330)
     lh = logo(img, M, H - 300, 250, A["logo"])
     d.text((M, H - 300 + lh + 22), typo("Le trait d’union avec votre Algérie"), font=police("titre_ital", 30), fill=A["texte"])
@@ -559,17 +580,7 @@ def g_etapes(s, i, n, opts):
     hb = 0
     if s.get("photo") and opts.get("photo_fondue"):
         # Photo aux couleurs d'origine, fondue dans le fond (pas de coupure nette) — 09/12/2026.
-        hb = 640
-        ph = recadrer(ouvrir_photo(s["photo"]), W, hb, *s.get("focus", (0.5, 0.5))).convert("RGB")
-        fondo = np.asarray(img.convert("RGB")).astype(np.float32)[:hb]
-        a = np.asarray(ph).astype(np.float32)
-        yy = np.linspace(0, 1, hb)[:, None, None]
-        xx = np.linspace(0, 1, W)[None, :, None]
-        t = np.clip((yy - 0.25) / 0.75, 0, 1)
-        opac = 1 - t * t * (3 - 2 * t)                                 # fondu doux (smoothstep), sans ligne
-        opac = opac * (1 - 0.35 * np.clip((0.40 - xx) / 0.40, 0, 1))  # léger voile à gauche pour le chiffre
-        mix = a * opac + fondo * (1 - opac)
-        img.paste(Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)), (0, 0))
+        img = fondre_photo(img, s["photo"], s.get("focus", (0.5, 0.5)), 640, voile_gauche=0.35)
         d = ImageDraw.Draw(img)
         if num:
             d.text((M - 10, 60), num, font=police("titre", 300), fill=C["or_clair"])
@@ -626,12 +637,37 @@ def g_etapes(s, i, n, opts):
 def g_vrai_faux(s, i, n, opts):
     """Idée reçue (haut, clair) / En réalité (bas, foncé)."""
     if s.get("role") == "cta":
-        img, d, A = toile("marine"); cta_final(img, d, A, s); return img
+        img, d, A = toile(opts.get("ambiance", "marine")); cta_final(img, d, A, s); return img
     if i == 1:
         img, d, A = toile(opts.get("ambiance_couverture", "terre"))
         s2 = dict(s); s2.setdefault("surtitre", "Idées reçues")
         poser(img, titre_texte(s2, A, True, t_couv=96), SUR + 20, H - SUR - 140, "centre")
         pied(img, d, A, i, n)
+        return img
+    if opts.get("photo_fondue"):
+        # 10/12/2026 : fond dégradé + photo d'origine fondue en haut, aucune coupure nette.
+        img, d, A = toile(opts.get("ambiance", "marine_profond"))
+        if s.get("photo"):
+            img = fondre_photo(img, s["photo"], s.get("focus", (0.5, 0.5)), 640)
+            d = ImageDraw.Draw(img)
+        f = police("moyen", 26)
+        clair = (240, 170, 140)
+        def tout(c, dc, y):
+            dc.text((M, y), "IDÉE REÇUE", font=f, fill=clair)
+            cx, cy = W - M - 22, y + 16
+            dc.line([(cx - 16, cy - 16), (cx + 16, cy + 16)], fill=clair, width=4)
+            dc.line([(cx - 16, cy + 16), (cx + 16, cy - 16)], fill=clair, width=4)
+            y, _ = bloc(dc, M, y + 64, "« " + s["idee"].strip("«» ") + " »", "titre_ital", 50, A["texte"], W - 2 * M, 1.2, 4, 40)
+            y += 70
+            dc.text((M, y), "EN RÉALITÉ", font=f, fill=A["accent"])
+            dc.line([(M, y + 48), (M + 60, y + 48)], fill=A["accent"], width=3)
+            y, _ = bloc(dc, M, y + 84, s["realite"], "titre", 60, A["titre"], W - 2 * M, 1.15, 4, 40)
+            if s.get("texte"):
+                y, _ = bloc(dc, M, y + 34, s["texte"], "leger", 36, A["texte"], W - 2 * M, 1.45, 5, 26)
+            return y
+        poser(img, tout, 470 if s.get("photo") else 200, H - 150, "haut" if s.get("photo") else "centre")
+        poignee(d, A["texte"])
+        compteur(d, i, n, A["texte"])
         return img
     img = Image.new("RGBA", (W, H), C["sable"] + (255,))
     d = ImageDraw.Draw(img)

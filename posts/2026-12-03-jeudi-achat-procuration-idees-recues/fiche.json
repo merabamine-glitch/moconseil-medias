@@ -1,13 +1,14 @@
 {
   "nom": "achat-procuration-idees-recues",
-  "date": "2026-12-03T19:00",
+  "date": "2026-12-13T11:00",
   "objectif": "Prouver",
   "pilier": "P2",
   "pack": "Pack Achat Immobilier",
   "format": "carrousel",
   "gabarit": "vrai-faux",
   "options": {
-    "ambiance_couverture": "terre"
+    "ambiance": "marine_profond",
+    "photo_fondue": true
   },
   "cadre": "Idées reçues : 4 croyances sur la procuration d'achat, corrigées par nos modèles",
   "levier": "Aversion à la perte (protéger son argent et son bien) et autorité (précision des modèles)",
@@ -19,44 +20,76 @@
   },
   "sources": "Modèles M&O Pack 6 (projet Claude) : « Recherche logement » (recherche et vérification seulement, aucun pouvoir de signer ni de verser un acompte), « Démarches bancaires » (ouverture de comptes et attestations, aucune opération de débit, prix versé par le mandant seul), « Acquisition du bien » (bien désigné, prix maximal en DA, prix versé directement par le mandant au vendeur ou au notaire, mandataires non habilités à recevoir les fonds, interdiction de vendre, hypothéquer, emprunter). Durée 9 mois, révocable à tout moment, fin à l'achèvement. Contrat annexe Pack 6, art. 5.4 : procuration spéciale, jamais générale. Aucune règle de droit présentée comme obligation légale.",
   "photos": [
+    "banque/drive/cles-maison-mains.jpg",
+    "banque/drive/signature-document-costume.jpg",
+    "banque/drive/classeur-calculatrice-bureau.jpg",
+    "banque/drive/immeuble-briques-balcons.jpg",
+    "banque/drive/mains-qui-se-tendent.jpg",
     "banque/site/pack-patrimoine-immobilier-1600.webp"
   ],
   "slides": [
     {
-      "titre": "Acheter en Algérie\npar procuration ?",
-      "titre2": "4 idées reçues.",
-      "texte": "Ce que nos procurations d'achat prévoient vraiment, étape par étape."
+      "gabarit": "pleine-photo",
+      "photo": "banque/drive/cles-maison-mains.jpg",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "surtitre": "Idées reçues",
+      "titre": "Acheter en Algérie",
+      "titre2": "par procuration ?",
+      "taille": 88
     },
     {
       "idee": "Une seule procuration suffit pour tout l'achat.",
       "realite": "Nous en prévoyons trois, une par étape.",
-      "texte": "Chercher et vérifier le bien. Préparer les comptes. Signer l'achat. Chacune s'arrête là où commence la suivante."
+      "texte": "Chercher et vérifier le bien. Préparer les comptes. Signer l'achat. Chacune s'arrête là où commence la suivante.",
+      "photo": "banque/drive/signature-document-costume.jpg",
+      "focus": [
+        0.4,
+        0.55
+      ]
     },
     {
       "idee": "Mon mandataire pourra payer le vendeur.",
       "realite": "Le prix part de vous, directement.",
-      "texte": "Vous le versez au vendeur ou chez le notaire, par virement. Vos mandataires ne reçoivent ni ne détiennent les fonds."
+      "texte": "Vous le versez au vendeur ou chez le notaire, par virement. Vos mandataires ne reçoivent ni ne détiennent les fonds.",
+      "photo": "banque/drive/classeur-calculatrice-bureau.jpg",
+      "focus": [
+        0.5,
+        0.35
+      ]
     },
     {
       "idee": "Il choisira le bien à ma place.",
       "realite": "Le bien et le prix maximal sont écrits.",
-      "texte": "Adresse, superficie, références foncières, prix maximal en dinars : aucun autre bien, aucun prix plus élevé."
+      "texte": "Adresse, superficie, références foncières, prix maximal en dinars : aucun autre bien, aucun prix plus élevé.",
+      "photo": "banque/drive/immeuble-briques-balcons.jpg",
+      "focus": [
+        0.5,
+        0.45
+      ]
     },
     {
       "idee": "Une procuration ne se reprend pas.",
       "realite": "Vous pouvez la révoquer à tout moment.",
-      "texte": "Durée de 9 mois, fin automatique à l'achat. Vendre, hypothéquer ou emprunter en votre nom reste interdit."
+      "texte": "Durée de 9 mois, fin automatique à l'achat. Vendre, hypothéquer ou emprunter en votre nom reste interdit.",
+      "photo": "banque/drive/mains-qui-se-tendent.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ]
     },
     {
       "role": "cta",
       "photo": "banque/site/pack-patrimoine-immobilier-1600.webp",
       "focus": [
         0.5,
-        0.35
+        0.4
       ],
       "titre": "Votre achat, protégé à chaque étape",
       "texte": "C'est exactement ce que couvre le Pack Achat Immobilier : vérification du bien, procuration spéciale, suivi jusqu'au titre de propriété.",
-      "action": "Appel découverte gratuit · lien en bio"
+      "action": "Écrivez-nous ACHAT en message privé"
     }
   ]
 }
