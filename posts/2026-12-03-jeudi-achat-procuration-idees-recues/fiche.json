@@ -52,8 +52,8 @@
     },
     {
       "idee": "Mon mandataire pourra payer le vendeur.",
-      "realite": "Le prix part de vous, directement.",
-      "texte": "Vous le versez au vendeur ou chez le notaire, par virement. Vos mandataires ne reçoivent ni ne détiennent les fonds.",
+      "realite": "C'est vous qui payez le vendeur, directement.",
+      "texte": "Vous virez le montant de l'achat au vendeur ou chez le notaire. Vos mandataires ne touchent jamais à votre argent.",
       "photo": "banque/drive/classeur-calculatrice-bureau.jpg",
       "focus": [
         0.5,
@@ -71,9 +71,9 @@
       ]
     },
     {
-      "idee": "Une procuration ne se reprend pas.",
-      "realite": "Vous pouvez la révoquer à tout moment.",
-      "texte": "Durée de 9 mois, fin automatique à l'achat. Vendre, hypothéquer ou emprunter en votre nom reste interdit.",
+      "idee": "Une fois signée, je ne peux plus l'annuler.",
+      "realite": "Vous pouvez l'annuler à tout moment.",
+      "texte": "Elle dure 9 mois au plus et prend fin à l'achat. Vendre, hypothéquer ou emprunter en votre nom reste interdit.",
       "photo": "banque/drive/mains-qui-se-tendent.jpg",
       "focus": [
         0.5,
