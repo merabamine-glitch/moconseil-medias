@@ -410,7 +410,7 @@ const blinkAt = (f: number, seed: string, period: number) => {
   return f >= start && f < start + 4 ? 1 : 0;
 };
 export type Humeur = 'inquiet' | 'confiant' | 'question' | 'pensif';
-export const Duo: React.FC<{d: DuoData; hx?: number; fx?: number; scale?: number; h1?: Humeur; hOver?: (f: number) => Partial<ChibiPose> & {x?: number; y?: number; sc?: number}; fOver?: (f: number) => Partial<ChibiPose>}> = ({d, hx = 190, fx = 890, scale = 0.66, h1 = 'inquiet', hOver, fOver}) => {
+export const Duo: React.FC<{d: DuoData; hx?: number; fx?: number; scale?: number; h1?: Humeur; hOver?: (f: number) => Partial<ChibiPose> & {x?: number; y?: number; sc?: number}; fOver?: (f: number) => Partial<ChibiPose> & {x?: number; y?: number; sc?: number}}> = ({d, hx = 190, fx = 890, scale = 0.66, h1 = 'inquiet', hOver, fOver}) => {
   const f = useCurrentFrame();
   const H1 = seg(d, 'H1'), F2 = seg(d, 'F2'), H3 = seg(d, 'H3'), F4 = seg(d, 'F4'), H5 = seg(d, 'H5');
   const breathe = (k: number) => Math.sin(f / 14 + k) * 3;
@@ -462,7 +462,7 @@ export const Duo: React.FC<{d: DuoData; hx?: number; fx?: number; scale?: number
   };
   return (
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      {f >= s(F2.s - 0.35) && <Chibi kind="femme" x={fxPos} y={SOL} scale={scale} pose={fPose} />}
+      {f >= s(F2.s - 0.35) && <Chibi kind="femme" x={fo.x ?? fxPos} y={fo.y ?? SOL} scale={(fo.sc ?? 1) * scale} pose={fPose} />}
       <Chibi kind="homme" x={ho.x ?? hx} y={ho.y ?? SOL} scale={(ho.sc ?? 1) * scale} pose={hPose} />
     </svg>
   );
