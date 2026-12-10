@@ -2,18 +2,19 @@
 // Même bande-son que la version courte (14,8 s). Rue de Paris → atterrissage de super-héroïne → carte → avion en papier → Alger.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
-import {D3_V1 as d0} from './duo3_data';
+import {D1F} from './duo1_fun_data';
 import {Avion, Bloc, CarteMed, Duo, Estrade, eyebrow, FinCarte, Fond, Ico, Impact, Nuage, Panneau, Pastille, PH, PW, seg, SOL, Tampon, TH, VERT, NUIT, W, H, big, ramp} from './duoedu';
 import {Accent, C, clamp, Particles, s, SANS, Word} from './kit';
 import {MAP} from './map_med';
 
 const th = 'bleu' as const;
-export const FIN_F = 12.95;
-export const DUREE_FUN = 14.8;
-const d = {...d0, segs: d0.segs.map((x) => (x.id === 'F4' ? {...x, e: 12.93} : x.id === 'H5' ? {...x, s: 99, e: 99.5} : x)), fin: FIN_F, duree: DUREE_FUN,
-  mh: d0.mh.map((v, i) => (i >= 389 ? 0 : v)), mf: d0.mf.map((v, i) => (i >= 389 ? 0 : v))};
+// 10/12/2026 (retour d'Amine) : « Et à distance ? » retiré, la phrase de la conseillère va jusqu'au bout,
+// et la vidéo finit sur la chute de l'homme « Donc mon projet avance sans moi dans l'avion ! ».
+const d = D1F;
+export const FIN_F = d.fin;
+export const DUREE_FUN = d.duree;
 const m = d.m;
-const F2 = seg(d, 'F2'), H3 = seg(d, 'H3'), F4 = seg(d, 'F4');
+const F2 = seg(d, 'F2'), F4 = seg(d, 'F4'), H5 = seg(d, 'H5');
 
 /* décor photo plein écran qui défile (caméra qui accompagne) */
 const DecorPhoto: React.FC<{src: string; at: number; out: number; from: number; to: number; zoom?: [number, number]; enter?: 'fondu' | 'glisse'}> = ({src, at, out, from, to, zoom = [1.18, 1.08], enter = 'fondu'}) => {
@@ -174,15 +175,14 @@ export const DuoEdu1Fun: React.FC = () => {
     const walk = interpolate(fr, [0, t(WALK_END)], [-160, 270], {...clamp, easing: Easing.bezier(0.25, 0.6, 0.4, 1)});
     const walking = sec < WALK_END;
     const down = sec >= m.h1_mort - 0.05 && sec < F2.s;
-    const happy = sec >= m.f4_place + 0.1;
+    const happy = sec >= H5.s + 0.1;
     const o: any = {x: walk};
     if (walking) Object.assign(o, {bounce: Math.abs(Math.sin(fr / 3)) * 26, armL: 25 * Math.sin(fr / 3), armR: -25 * Math.sin(fr / 3) + 20, tilt: 4 * Math.sin(fr / 3)});
     if (down) Object.assign(o, {squash: 0.25, tilt: 10, lookY: 0.9, brow: -1, armL: 0, armR: 0, bounce: -10});
     const kj = fr - t(m.f2_obligatoire);
     if (kj >= 0 && kj < 30) Object.assign(o, {bounce: 140 * Math.exp(-kj / 9) * Math.abs(Math.cos(kj / 4)), armL: 150, armR: 150, brow: 1, mouth: 'o'});
-    if (sec >= H3.s && sec < F4.s) Object.assign(o, {x: 270 + 40 * Math.sin((fr - t(H3.s)) / 5)});
     if (sec >= m.f4_procuration && sec < m.f4_place) Object.assign(o, {lookX: 1, lookY: -1, brow: 1, x: interpolate(fr, [t(m.f4_procuration), t(m.f4_place)], [270, 340], clamp), bounce: Math.abs(Math.sin(fr / 3)) * 18});
-    if (happy) Object.assign(o, {bounce: Math.abs(Math.sin((fr - t(m.f4_place)) / 3.5)) * 90, armL: 150, armR: 150, fx: 'etoiles', fxT: (fr % 40) / 40, brow: 1, mouth: 'o'});
+    if (happy) Object.assign(o, {bounce: Math.abs(Math.sin((fr - t(H5.s)) / 3.5)) * 90, armL: 150, armR: 150, fx: 'etoiles', fxT: (fr % 40) / 40, brow: 1, mouth: 'o'});
     return o;
   };
   /* elle : atterrissage de super-héroïne depuis le haut de l'écran */
@@ -190,17 +190,17 @@ export const DuoEdu1Fun: React.FC = () => {
     const y = interpolate(fr, [t(F2.s - 0.4), t(landAt)], [-500, SOL], {...clamp, easing: Easing.bezier(0.6, 0, 1, 1)});
     const k = fr - t(landAt);
     const squash = k >= 0 && k < 14 ? 0.5 * Math.exp(-k / 4) * Math.cos(k / 2) : fr < t(landAt) ? -0.4 : 0;
-    const happy = fr / 30 >= m.f4_place + 0.25;
+    const happy = fr / 30 >= H5.s + 0.4;
     const kt = fr - t(m.f4_procuration - 0.25);
     const lance = kt >= 0 && kt < 16 ? {armR: kt < 6 ? 60 + kt * 20 : 180 - (kt - 6) * 10, tilt: -6, lookX: 1, lookY: -1} : {};
-    const marche = fr >= t(m.f2_vivre) && fr < t(H3.s) ? {x: FX - 60 * Math.sin((fr - t(m.f2_vivre)) / 10) ** 2} : {};
-    return {x: FX, ...marche, ...lance, y, squash, bounce: happy ? Math.abs(Math.sin((fr - t(m.f4_place)) / 3.5 + 1)) * 70 : 0, ...(happy ? {armL: 140, armR: 140} : {})} as any;
+    const marche = fr >= t(m.f2_vivre) && fr < t(F4.s) ? {x: FX - 60 * Math.sin((fr - t(m.f2_vivre)) / 10) ** 2} : {};
+    return {x: FX, ...marche, ...lance, y, squash, bounce: happy ? Math.abs(Math.sin((fr - t(H5.s)) / 3.5 + 1)) * 70 : 0, ...(happy ? {armL: 140, armR: 140} : {})} as any;
   };
   const nuageP = ramp(f, m.h1_mort - 0.15, m.h1_mort + 0.1);
   const souffle = ramp(f, F2.s + 0.1, F2.s + 0.7, Easing.bezier(0.5, 0, 0.8, 0.6));
   return (
     <AbsoluteFill style={{background: NUIT, transform: `translateX(${shake}px)`}}>
-      <Audio src={staticFile('audio/duo3-v1-court-bande-son.wav')} />
+      <Audio src={staticFile('audio/duo1-fun-bande-son.wav')} />
       {/* 1. Rue de Paris, la caméra accompagne la marche */}
       <DecorPhoto src="img/s2-europe-paris.jpg" at={0} out={F2.s + 0.5} from={60} to={-90} zoom={[1.12, 1.2]} />
       <Ciel at={0} out={F2.s + 0.5} />
@@ -208,14 +208,14 @@ export const DuoEdu1Fun: React.FC = () => {
       {/* 2. Atterrissage : le fond bleu à rayons d'or s'ouvre depuis le point d'impact */}
       <Bascule at={landAt} cx={FX} cy={SOL - 200} />
       {f >= t(landAt) && f < t(m.f4_place - 0.05) && <Estrade theme={th} />}
-      <Panneau theme={th} at={F2.s + 0.35} out={H3.s - 0.25} slides={[{at: F2.s + 0.35, src: 'img/creation.jpg', l: 'Votre société'}]}>
+      <Panneau theme={th} at={F2.s + 0.35} out={F4.s - 0.25} slides={[{at: F2.s + 0.35, src: 'img/creation.jpg', l: 'Votre société'}]}>
         <Tampon at={m.f2_obligatoire + 0.15} x={PW - 230} y={PH - 110} txt="POSSIBLE ✓" color={VERT} rot={-9} />
       </Panneau>
       {/* 3. Carte : la procuration part de France vers Alger */}
       <Paillettes at={landAt} out={m.f4_place} />
-      <div style={{position: 'absolute', inset: 0, transformOrigin: `${W / 2}px 760px`, transform: `scale(${1 + 0.14 * ramp(f, H3.s, m.f4_representant, Easing.bezier(0.4, 0, 0.3, 1))})`}}>
-      <CarteMed theme={th} at={H3.s - 0.05} out={m.f4_place - 0.1} from={A} to={B} labelFrom="Vous" labelTo="Alger"
-        draw={[m.h3_distance - 0.1, m.h3_comment + 0.3]} travel={[m.f4_procuration + 0.1, m.f4_representant]} mobile={<DocMini />}
+      <div style={{position: 'absolute', inset: 0, transformOrigin: `${W / 2}px 760px`, transform: `scale(${1 + 0.14 * ramp(f, F4.s, m.f4_representant, Easing.bezier(0.4, 0, 0.3, 1))})`}}>
+      <CarteMed theme={th} at={F4.s - 0.1} out={m.f4_place - 0.1} from={A} to={B} labelFrom="Vous" labelTo="Alger"
+        draw={[F4.s + 0.05, m.f4_procuration + 0.35]} travel={[m.f4_procuration + 0.1, m.f4_representant]} mobile={<DocMini />}
         badge={{at: m.f4_representant, node: <Representant />, dx: -120, dy: -95}} />
       </div>
       <AvionPapier at={m.f4_procuration - 0.05} dur={1.5} />
@@ -230,18 +230,18 @@ export const DuoEdu1Fun: React.FC = () => {
         <div><Accent at={t(m.h1_mort - 0.08)} size={130} color={TH[th].alerte} stroke="none">c’est mort.</Accent></div>
       </Bloc>
       <Impact theme={th} at={F2.s} out={m.f2_vivre - 0.08} l1="PAS DU" l2="TOUT !" />
-      <Bloc at={m.f2_vivre} out={H3.s - 0.08}>
+      <Bloc at={m.f2_vivre} out={F4.s - 0.08}>
         <div style={{...big(th), fontSize: 92}}><Word at={t(m.f2_vivre)}>Vivre là-bas</Word></div>
         <div><Accent at={t(m.f2_obligatoire - 0.3)} size={104} color={TH[th].accent} stroke="none">n’est pas obligatoire.</Accent></div>
       </Bloc>
-      <Bloc at={H3.s} out={F4.s - 0.08}>
-        <div style={{...big(th), fontSize: 96}}><Word at={t(m.h3_distance - 0.25)}>Et à distance,</Word></div>
-        <div><Accent at={t(m.h3_comment - 0.35)} size={120} color={TH[th].accent} stroke="none">je fais comment ?</Accent></div>
-      </Bloc>
-      <Bloc at={F4.s} out={FIN_F}>
+      <Bloc at={F4.s} out={H5.s - 0.08}>
         <div style={eyebrow(th)}><Word at={t(m.f4_procuration - 0.25)}>Avec une procuration,</Word></div>
         <div style={{...big(th), fontSize: 84, marginTop: 12}}><Word at={t(m.f4_representant - 0.25)}>votre représentant</Word></div>
         <div><Accent at={t(m.f4_place - 0.2)} size={118} color={TH[th].accent} stroke="none">agit sur place.</Accent></div>
+      </Bloc>
+      <Bloc at={H5.s} out={FIN_F}>
+        <div style={{...big(th), fontSize: 86}}><Word at={t(m.h5_projet - 0.3)}>Mon projet avance…</Word></div>
+        <div><Accent at={t(m.h5_sans - 0.2)} size={104} color={TH[th].accent} stroke="none">sans moi, dans l’avion !</Accent></div>
       </Bloc>
       {/* nuage gris au-dessus de lui, soufflé à l'arrivée de la conseillère */}
       <div style={{position: 'absolute', inset: 0, transform: `translate(${-700 * souffle}px, ${-300 * souffle}px) rotate(${-20 * souffle}deg)`, opacity: 1 - souffle}}>
@@ -251,6 +251,7 @@ export const DuoEdu1Fun: React.FC = () => {
       <Flash at={landAt} />
       <Poussiere at={landAt} x={FX} y={SOL} />
       <Duo d={d} hx={270} fx={FX} scale={0.8} h1="inquiet" hOver={hOver} fOver={fOver} />
+      <Avion at={m.h5_avion - 0.7} y={1000} dur={1.1} />
       <Confettis at={m.f4_place + 0.1} />
       <Particles at={t(m.f4_place + 0.05)} dur={s(1.1)} cx={W / 2} cy={820} mode="out" n={90} spread={600} seed="fun" />
       <FinCarte theme={th} at={FIN_F} bouton="Écrivez-nous SOCIÉTÉ" partage="Envoyez-la à un proche qui hésite" />
