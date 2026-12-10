@@ -22,7 +22,7 @@ import {Pack11Reel, P11_FRAMES} from './p11reel';
 import {MaisonDemo} from './maison_demo';
 import {DuoSigne, DUO2_FRAMES} from './duo2';
 import {DuoSigneCouverture} from './duo2_couverture';
-import {DuoEdu1} from './duo3_v1';
+import {DuoEdu1, DuoEdu1Court, DUREE_COURT} from './duo3_v1';
 import {DuoEdu2} from './duo3_v2';
 import {DuoEdu3} from './duo3_v3';
 import {DuoEdu4} from './duo3_v4';
@@ -153,6 +153,7 @@ export const Root: React.FC = () => (
     <Composition id="Pack02SuiviV2" component={Pack02SuiviV2} durationInFrames={885} fps={30} width={1080} height={1920} />
     <Composition id="Pack07Fredha" component={Pack07Fredha} durationInFrames={P07_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DuoSigne" component={DuoSigne} durationInFrames={DUO2_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DuoEdu1Court" component={DuoEdu1Court} durationInFrames={Math.round(DUREE_COURT * 30)} fps={30} width={1080} height={1920} />
     <Composition id="DuoEdu1" component={DuoEdu1} durationInFrames={Math.round(D3_V1.duree * 30)} fps={30} width={1080} height={1920} />
     <Composition id="DuoEdu2" component={DuoEdu2} durationInFrames={Math.round(D3_V2.duree * 30)} fps={30} width={1080} height={1920} />
     <Composition id="DuoEdu3" component={DuoEdu3} durationInFrames={Math.round(D3_V3.duree * 30)} fps={30} width={1080} height={1920} />

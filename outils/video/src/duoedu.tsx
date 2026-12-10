@@ -469,7 +469,7 @@ export const Duo: React.FC<{d: DuoData; hx?: number; fx?: number; scale?: number
 };
 
 /* ——— carte de fin : bleu nuit et or, ou sable et or ——— */
-export const FinCarte: React.FC<{theme: Theme; at: number; cx?: number; cy?: number}> = ({theme, at, cx = W / 2, cy = 1250}) => {
+export const FinCarte: React.FC<{theme: Theme; at: number; cx?: number; cy?: number; bouton?: string; partage?: string}> = ({theme, at, cx = W / 2, cy = 1250, bouton = 'Réservez votre appel découverte', partage}) => {
   const f = useCurrentFrame();
   const fin = ramp(f, at, at + 0.45, Easing.bezier(0.7, 0, 0.2, 1));
   const btn = useSpring(s(at + 0.25), 12, 150);
@@ -480,9 +480,10 @@ export const FinCarte: React.FC<{theme: Theme; at: number; cx?: number; cy?: num
       <div style={{position: 'absolute', left: W / 2, top: H * 0.28, transform: 'translate(-50%,-50%)'}}><Img src={bleu ? L_logo_clair : L_logo_couleur} style={{width: 640}} /></div>
       <div style={{position: 'absolute', top: H * 0.42, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 44, color: bleu ? C.orClair : NUIT}}>Le trait d’union avec votre Algérie</div>
       <div style={{position: 'absolute', top: H * 0.54, left: '50%', transform: `translate(-50%,-50%) scale(${btn})`, background: `linear-gradient(100deg, ${C.orFonce}, ${C.or} 45%, ${C.orClair})`, borderRadius: 999, padding: '34px 64px', whiteSpace: 'nowrap', border: `5px solid ${NUIT}`, boxShadow: `0 10px 0 ${NUIT}`}}>
-        <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 44, color: NUIT}}>Réservez votre appel découverte</span>
+        <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 44, color: NUIT}}>{bouton}</span>
       </div>
       <div style={{position: 'absolute', top: H * 0.63, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 42, color: bleu ? C.orClair : OR_F, letterSpacing: 2, opacity: prog(f, s(at + 0.5), 10)}}>moconseildz.com</div>
+      {partage && <div style={{position: 'absolute', top: H * 0.72, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 50, color: '#FFFFFF', opacity: prog(f, s(at + 0.35), 10)}}>{partage}</div>}
     </AbsoluteFill>
   );
 };

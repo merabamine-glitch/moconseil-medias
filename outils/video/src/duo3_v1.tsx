@@ -113,3 +113,61 @@ export const DuoEdu1: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* Version courte (10/12/2026, règle « moins de 15 s ») : on s'arrête sur « agit sur place », carte de fin à 12,95 s. */
+export const FIN = 12.95;
+export const DUREE_COURT = 14.8;
+const dc = {...d, segs: d.segs.map((x) => (x.id === 'F4' ? {...x, e: 12.93} : x.id === 'H5' ? {...x, s: 99, e: 99.5} : x)), fin: FIN, duree: DUREE_COURT,
+  mh: d.mh.map((v, i) => (i >= 389 ? 0 : v)), mf: d.mf.map((v, i) => (i >= 389 ? 0 : v))};
+export const DuoEdu1Court: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = (x: number) => s(x);
+  const shake = f >= t(F2.s) && f < t(F2.s + 0.3) ? Math.sin(f * 3) * 8 : 0;
+  const A = MAP.villes.paris as [number, number], B = MAP.villes.alger as [number, number];
+  return (
+    <AbsoluteFill style={{background: NUIT, transform: `translateX(${shake}px)`}}>
+      <Audio src={staticFile('audio/duo3-v1-court-bande-son.wav')} />
+      <Fond theme={th} />
+      {/* H1 + F2 : photos réelles, l'idée reçue puis sa correction */}
+      <Panneau theme={th} at={0.45} out={H3.s - 0.25} slides={[
+        {at: 0.45, src: 'img/creation.jpg', l: 'Ma société'},
+        {at: m.h1_algerie, src: 'img/s2-algerie-cote.jpg', l: 'En Algérie'},
+        {at: m.h1_france - 0.1, src: 'img/s2-europe-paris.jpg', l: 'Je vis en France'},
+        {at: m.h1_mort, src: 'img/creation.jpg', l: 'Impossible ?', tint: 'rgba(196,81,43,0.55)', mark: 'x'},
+        {at: F2.s + 0.05, src: 'img/creation.jpg', l: 'Ma société'},
+      ]}>
+        <Tampon at={m.f2_obligatoire + 0.15} x={PW - 230} y={PH - 110} txt="POSSIBLE ✓" color={VERT} rot={-9} />
+      </Panneau>
+      {/* H3 + F4 : la distance France → Algérie, la procuration voyage, le représentant agit sur place */}
+      <CarteMed theme={th} at={H3.s - 0.05} out={FIN + 0.3} from={A} to={B} labelFrom="Vous" labelTo="Alger"
+        draw={[m.h3_distance - 0.1, m.h3_comment + 0.3]} travel={[m.f4_procuration + 0.1, m.f4_representant]} mobile={<DocMini />}
+        badge={{at: m.f4_representant, node: <Representant />, dx: -120, dy: -95}}>
+        <Pop at={m.f4_place + 0.1} x={PW - 170} y={60}><div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '8px 22px 8px 10px', borderRadius: 999, background: '#FFFFFF', border: `4px solid ${NUIT}`, boxShadow: `0 6px 0 ${NUIT}`, whiteSpace: 'nowrap'}}><Pastille ok size={46} /><span style={{fontFamily: SANS, fontWeight: 800, fontSize: 32, color: NUIT}}>agit sur place</span></div></Pop>
+      </CarteMed>
+      <Estrade theme={th} />
+      {/* textes du haut */}
+      <Bloc at={0.42} out={F2.s - 0.1}>
+        <div style={{...big(th), fontSize: 82}}><Word at={t(m.h1_societe - 0.3)}>Ma société en Algérie ?</Word></div>
+        <div style={{...big(th), fontSize: 66, marginTop: 8, opacity: 0.92}}><Word at={t(m.h1_france - 0.4)}>Mais je vis en France…</Word></div>
+        <div><Accent at={t(m.h1_mort - 0.08)} size={130} color={TH[th].alerte} stroke="none">c’est mort.</Accent></div>
+      </Bloc>
+      <Impact theme={th} at={F2.s} out={m.f2_vivre - 0.08} l1="PAS DU" l2="TOUT !" />
+      <Bloc at={m.f2_vivre} out={H3.s - 0.08}>
+        <div style={{...big(th), fontSize: 92}}><Word at={t(m.f2_vivre)}>Vivre là-bas</Word></div>
+        <div><Accent at={t(m.f2_obligatoire - 0.3)} size={104} color={TH[th].accent} stroke="none">n’est pas obligatoire.</Accent></div>
+      </Bloc>
+      <Bloc at={H3.s} out={F4.s - 0.08}>
+        <div style={{...big(th), fontSize: 96}}><Word at={t(m.h3_distance - 0.25)}>Et à distance,</Word></div>
+        <div><Accent at={t(m.h3_comment - 0.35)} size={120} color={TH[th].accent} stroke="none">je fais comment ?</Accent></div>
+      </Bloc>
+      <Bloc at={F4.s} out={FIN}>
+        <div style={eyebrow(th)}><Word at={t(m.f4_procuration - 0.25)}>Avec une procuration,</Word></div>
+        <div style={{...big(th), fontSize: 84, marginTop: 12}}><Word at={t(m.f4_representant - 0.25)}>votre représentant</Word></div>
+        <div><Accent at={t(m.f4_place - 0.2)} size={118} color={TH[th].accent} stroke="none">agit sur place.</Accent></div>
+      </Bloc>
+      <Duo d={dc} hx={225} fx={855} scale={0.8} h1="inquiet" />
+      <Particles at={t(FIN + 0.2)} dur={s(1.1)} cx={540} cy={1050} mode="out" n={90} spread={600} seed="v1c" />
+      <FinCarte theme={th} at={FIN} bouton="Écrivez-nous SOCIÉTÉ" partage="Envoyez-la à un proche qui hésite" />
+    </AbsoluteFill>
+  );
+};
