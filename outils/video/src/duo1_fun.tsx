@@ -161,7 +161,7 @@ const Paillettes: React.FC<{at: number; out: number}> = ({at, out}) => {
   );
 };
 
-export const DuoEdu1Fun: React.FC = () => {
+export const DuoEdu1Fun: React.FC<{couverture?: boolean}> = ({couverture = false}) => {
   const f = useCurrentFrame();
   const t = (x: number) => s(x);
   const shake = f >= t(F2.s) && f < t(F2.s + 0.35) ? Math.sin(f * 3) * 14 : 0;
@@ -204,7 +204,14 @@ export const DuoEdu1Fun: React.FC = () => {
       {/* 1. Rue de Paris, la caméra accompagne la marche */}
       <DecorPhoto src="img/s2-europe-paris.jpg" at={0} out={F2.s + 0.5} from={60} to={-90} zoom={[1.12, 1.2]} />
       <Ciel at={0} out={F2.s + 0.5} />
-      <div style={{position: 'absolute', left: 60, top: 440, padding: '10px 26px', borderRadius: 999, background: '#FFFFFF', border: `4px solid ${NUIT}`, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: NUIT, opacity: f < t(F2.s) ? interpolate(f, [t(0.6), t(0.9)], [0, 1], clamp) : 0, transform: `scale(${interpolate(f, [t(0.6), t(0.9)], [0.6, 1], clamp)})`}}>📍 France</div>
+      {couverture && (
+        <div style={{position: 'absolute', top: 330, width: '100%', textAlign: 'center'}}>
+          <div style={{...eyebrow(th)}}>Vous vivez en France ?</div>
+          <div style={{...big(th), fontSize: 112, marginTop: 18}}>Créer sa société</div>
+          <div style={{...big(th), fontSize: 112, color: TH[th].accent}}>en Algérie ?</div>
+        </div>
+      )}
+      <div style={{position: 'absolute', left: 60, top: 440, padding: '10px 26px', borderRadius: 999, background: '#FFFFFF', border: `4px solid ${NUIT}`, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: NUIT, display: couverture ? 'none' : undefined, opacity: f < t(F2.s) ? interpolate(f, [t(0.6), t(0.9)], [0, 1], clamp) : 0, transform: `scale(${interpolate(f, [t(0.6), t(0.9)], [0.6, 1], clamp)})`}}>📍 France</div>
       {/* 2. Atterrissage : le fond bleu à rayons d'or s'ouvre depuis le point d'impact */}
       <Bascule at={landAt} cx={FX} cy={SOL - 200} />
       {f >= t(landAt) && f < t(m.f4_place - 0.05) && <Estrade theme={th} />}
@@ -224,11 +231,11 @@ export const DuoEdu1Fun: React.FC = () => {
       {f >= t(m.f4_place - 0.25) && <div style={{position: 'absolute', left: 60, top: 440, padding: '10px 26px', borderRadius: 999, background: '#FFFFFF', border: `4px solid ${NUIT}`, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: NUIT, transform: `scale(${interpolate(f, [t(m.f4_place), t(m.f4_place + 0.25)], [0.6, 1], clamp)})`}}>📍 Alger</div>}
       <Tampon at={m.f4_place + 0.05} x={W / 2} y={820} txt="AGIT SUR PLACE ✓" color={VERT} rot={-8} size={64} />
       {/* textes du haut, lisibles dès 0,0 s */}
-      <Bloc at={0} out={F2.s - 0.1}>
+      {!couverture && <Bloc at={0} out={F2.s - 0.1}>
         <div style={{...big(th), fontSize: 86}}><Word at={0}>Ma société en Algérie ?</Word></div>
         <div style={{...big(th), fontSize: 66, marginTop: 8, opacity: 0.95}}><Word at={t(m.h1_france - 0.4)}>Mais je vis en France…</Word></div>
         <div><Accent at={t(m.h1_mort - 0.08)} size={130} color={TH[th].alerte} stroke="none">c’est mort.</Accent></div>
-      </Bloc>
+      </Bloc>}
       <Impact theme={th} at={F2.s} out={m.f2_vivre - 0.08} l1="PAS DU" l2="TOUT !" />
       <Bloc at={m.f2_vivre} out={F4.s - 0.08}>
         <div style={{...big(th), fontSize: 92}}><Word at={t(m.f2_vivre)}>Vivre là-bas</Word></div>
