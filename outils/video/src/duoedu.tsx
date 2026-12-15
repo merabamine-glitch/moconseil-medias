@@ -483,7 +483,7 @@ export const FinCarte: React.FC<{theme: Theme; at: number; cx?: number; cy?: num
         <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 44, color: NUIT}}>{bouton}</span>
       </div>
       <div style={{position: 'absolute', top: H * 0.63, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 42, color: bleu ? C.orClair : OR_F, letterSpacing: 2, opacity: prog(f, s(at + 0.5), 10)}}>moconseildz.com</div>
-      {partage && <div style={{position: 'absolute', top: H * 0.72, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 50, color: '#FFFFFF', opacity: prog(f, s(at + 0.35), 10)}}>{partage}</div>}
+      {partage && <div style={{position: 'absolute', top: H * 0.72, width: '100%', padding: '0 70px', boxSizing: 'border-box', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 50, color: bleu ? '#FFFFFF' : NUIT, opacity: prog(f, s(at + 0.35), 10)}}>{partage}</div>}
     </AbsoluteFill>
   );
 };
