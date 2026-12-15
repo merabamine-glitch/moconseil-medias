@@ -1,0 +1,25 @@
+{
+  "nom": "heritiers-une-procuration-chacun",
+  "date": "2026-12-31T19:00",
+  "objectif": "Prouver",
+  "pilier": "P1",
+  "pack": "Pack Succession et Transmission",
+  "format": "carrousel",
+  "gabarit": "etapes",
+  "options": {"ambiance": "marine_profond", "photo_fondue": true},
+  "cadre": "Outil à garder : la procuration de chaque héritier qui vit à l'étranger, ce qu'elle permet et ce qu'elle interdit",
+  "levier": "Aversion à la perte (signer un pouvoir trop large) et identité diaspora (héritiers dispersés)",
+  "cta": "Enregistrer le rappel, écrire SUCCESSION en message privé",
+  "premier_regard": {"a_qui": "Héritiers d'un bien en Algérie qui vivent dans plusieurs pays", "quoi": "Une procuration spéciale par héritier : ce qu'elle permet, ce qu'elle interdit, sa durée", "que_faire": "Enregistrer le rappel, écrire SUCCESSION en message privé"},
+  "sources": "Modèles de procuration Pack 7 (Fredha et attestation notariée ; partage) : actes autorisés (état civil, acceptation de la succession, acte de Fredha, attestation notariée et sa publication à la conservation foncière), interdictions expresses (renoncer, vendre, céder, hypothéquer, partager sans pouvoir distinct), « sans pouvoir les excéder », durée limitée, révocable à tout moment par simple notification écrite. Infographie Pack 7 (procurations notariées pour les héritiers à l'étranger) ; rétroplanning Pack 7 (la Fredha désigne les héritiers et ne transfère pas la propriété ; l'attestation notariée publiée fait le transfert). Aucune durée chiffrée citée (15 mois = choix de notre modèle, pas une règle légale).",
+  "photos": ["banque/site/pack-succession-1600.webp", "banque/site/apropos-mains-1600.webp", "banque/drive/formulaires-devant-visage.jpg", "outils/video/public/img/s5-papiers.jpg", "banque/site/hero-1-maqam-echahid-1600.webp", "outils/video/public/img/s2-europe-paris.jpg", "banque/site/hero-2-front-de-mer-1600.webp"],
+  "slides": [
+    {"gabarit": "pleine-photo", "photo": "banque/site/pack-succession-1600.webp", "focus": [0.5, 0.45], "surtitre": "Héritiers dans plusieurs pays", "titre": "Une procuration", "titre2": "par héritier", "taille": 92},
+    {"surtitre": "Le principe", "titre": "Chaque héritier signe la sienne.", "texte": "Séparément, là où il vit : chez un notaire ou au consulat d'Algérie.", "accent": "Personne ne signe pour les autres.", "photo": "banque/site/apropos-mains-1600.webp", "focus": [0.5, 0.5]},
+    {"surtitre": "Le type de pouvoir", "titre": "Spéciale, jamais générale.", "texte": "Elle liste un par un les actes autorisés.", "accent": "Ce qui n'est pas écrit n'est pas permis.", "photo": "banque/drive/formulaires-devant-visage.jpg", "focus": [0.5, 0.35]},
+    {"surtitre": "Ce qu'elle permet", "titre": "Accepter la succession, signer la fredha.", "texte": "Puis l'attestation notariée, publiée à la conservation foncière.", "accent": "C'est elle qui transfère le bien, pas la fredha.", "photo": "outils/video/public/img/s5-papiers.jpg", "focus": [0.5, 0.5]},
+    {"surtitre": "Ce qu'elle interdit", "titre": "Vendre, hypothéquer, renoncer.", "texte": "Et le partage : il demande un pouvoir distinct.", "accent": "Vos droits restent entre vos mains.", "photo": "banque/site/hero-1-maqam-echahid-1600.webp", "focus": [0.5, 0.3]},
+    {"surtitre": "Sa durée", "titre": "Limitée, révocable à tout moment.", "texte": "Une simple notification écrite suffit pour y mettre fin.", "accent": "Vous gardez la main depuis l'étranger.", "photo": "outils/video/public/img/s2-europe-paris.jpg", "focus": [0.5, 0.4]},
+    {"role": "cta", "photo": "banque/site/hero-2-front-de-mer-1600.webp", "focus": [0.5, 0.5], "titre": "Enregistrez ce rappel", "texte": "Pack Succession et Transmission : nous préparons la procuration de chaque héritier, prête à signer.", "action": "Écrivez-nous SUCCESSION en message privé"}
+  ]
+}
