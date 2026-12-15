@@ -37,7 +37,7 @@ for name, who, parts, gap in L:
     segs.append({'id': name, 'k': who, 's': round(st, 3), 'e': round(t, 3), 'txt': ' '.join(p[2] for p in parts)})
     t += gap
 end = t
-tempo = round(max(1.0, end / 14.45), 3)
+tempo = 1.0  # 15/12 14h45 : vitesse naturelle (décision d'Amine ; l'accélération rendait les voix robotiques)
 voice = np.zeros(int((end + 0.6) * SR), np.float32)
 for a, b, st in pieces:
     seg = src[int(a * SR):int(b * SR)].copy(); r = int(0.01 * SR)

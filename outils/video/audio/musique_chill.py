@@ -1,7 +1,8 @@
 """Musique originale lo-fi « chill » (libre de droits, composée ici) + bruitages, pour la vidéo du 22/10.
 80 BPM, 1 mesure = 3 s, accords ii-V-I-VI (Dm9, G13, Cmaj9, A7b13), piano électrique FM, basse ronde,
 batterie feutrée avec swing, craquements de vinyle, filtre passe-bas d'ambiance. Sortie stéréo 48 kHz."""
-import numpy as np, soundfile as sf, sys
+import numpy as np, soundfile as sf, sys, os
+PROPRE = os.environ.get('MUSIQUE_PROPRE') == '1'  # 15/12 : sans craquements de vinyle ni réverbération (voix parlées)
 
 SR = 48000
 T = 25.5
@@ -128,7 +129,7 @@ for b in range(nbars):
 # hats seuls en introduction (1,5 → 3 s)
 for q in range(2):
     add(hat(), 1.5 + q * BEAT, 0.03, pan=0.35); add(hat(), 1.5 + q * BEAT + SW * BEAT, 0.02, pan=0.35)
-add(crackle(T), 0, 1.0)
+if not PROPRE: add(crackle(T), 0, 1.0)
 
 # ---------------------------------------------------------------- réverbération + couleur lo-fi
 def reverb(x, sec=1.6, mix=0.18, seed=1):
@@ -137,7 +138,7 @@ def reverb(x, sec=1.6, mix=0.18, seed=1):
     ir = onepole_lp(ir, 0.25); ir /= np.sqrt((ir ** 2).sum())
     from scipy.signal import fftconvolve
     return x + mix * fftconvolve(x, ir)[: len(x)]
-L = reverb(L, seed=1); R = reverb(R, seed=2)
+if not PROPRE: L = reverb(L, seed=1); R = reverb(R, seed=2)
 L = onepole_lp(L, 0.42); R = onepole_lp(R, 0.42)          # passe-bas d'ambiance (~5 kHz)
 # fondu d'entrée court, fondu de sortie
 t = np.arange(N) / SR
