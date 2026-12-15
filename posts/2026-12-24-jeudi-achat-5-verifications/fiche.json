@@ -1,0 +1,25 @@
+{
+  "nom": "achat-5-verifications",
+  "date": "2026-12-24T19:00",
+  "objectif": "Prouver",
+  "pilier": "P1",
+  "pack": "Pack Achat Immobilier",
+  "format": "carrousel",
+  "gabarit": "etapes",
+  "options": {"ambiance": "marine_profond", "photo_fondue": true},
+  "cadre": "Outil à garder : les 5 vérifications avant de payer un bien en Algérie",
+  "levier": "Aversion à la perte (payer un bien bloqué ou hypothéqué)",
+  "cta": "Enregistrer la liste, écrire ACHAT en message privé",
+  "premier_regard": {"a_qui": "Personnes de la diaspora qui veulent acheter un bien en Algérie depuis l'étranger", "quoi": "Les 5 vérifications à faire avant de verser de l'argent", "que_faire": "Enregistrer la liste, écrire ACHAT en message privé"},
+  "sources": "Check-lists opérationnelles Pack 6 (titre, absence d'hypothèque, statut privé/wakf/arch, héritiers, virement officiel) ; manuel des processus Pack 6 (certificat négatif récent, jamais la parole du vendeur ; bien hérité : fredha et accord notarié de tous les co-héritiers, code de la famille art. 126 à 201) ; contrat annexe Pack 6 art. 5.2 à 5.5 ; paiement en espèces d'une transaction immobilière interdit par la loi de finances 2025 (presse : Algérie 360, TSA, ObservAlgérie ; manuel : art. 207). Aucune durée de validité du certificat négatif citée (fiche I-01 non vérifiée).",
+  "photos": ["banque/drive/balcons-immeuble-blanc.jpg", "banque/site/ressources-livres-1600.webp", "banque/drive/alger-grande-poste-nb.jpg", "banque/site/theme-patrimoine-900.webp", "banque/site/nos-packs-hero-1600.webp", "banque/site/pack-bancaire-1600.webp", "banque/site/pourquoi-arcades-santa-cruz-1600.webp"],
+  "slides": [
+    {"gabarit": "pleine-photo", "photo": "banque/drive/balcons-immeuble-blanc.jpg", "focus": [0.5, 0.45], "surtitre": "Acheter en Algérie depuis l'étranger", "titre": "Avant de payer :", "titre2": "5 vérifications", "taille": 92},
+    {"surtitre": "Le titre de propriété", "titre": "Le vendeur est-il le vrai propriétaire ?", "texte": "Le notaire remonte l'origine de propriété à la conservation foncière.", "accent": "Demandez le titre dès la présélection.", "photo": "banque/site/ressources-livres-1600.webp", "focus": [0.5, 0.5]},
+    {"surtitre": "Les hypothèques", "titre": "Un certificat négatif récent.", "texte": "Il prouve par écrit que le bien n'est pas hypothéqué.", "accent": "Jamais la seule parole du vendeur.", "photo": "banque/drive/alger-grande-poste-nb.jpg", "focus": [0.5, 0.4]},
+    {"surtitre": "Le statut du bien", "titre": "Privé, wakf ou arch ?", "texte": "Un bien wakf ou arch ne s'achète pas comme un bien privé.", "accent": "À vérifier avant de visiter.", "photo": "banque/site/theme-patrimoine-900.webp", "focus": [0.5, 0.5]},
+    {"surtitre": "Les héritiers", "titre": "Bien hérité : tous les héritiers d'accord.", "texte": "Il faut la fredha et l'accord notarié de tous les co-héritiers.", "accent": "Un héritier seul ne peut pas vendre.", "photo": "banque/site/nos-packs-hero-1600.webp", "focus": [0.5, 0.5]},
+    {"surtitre": "Le paiement", "titre": "Par virement bancaire, jamais en espèces.", "texte": "Les espèces sont interdites pour un achat immobilier depuis la loi de finances 2025.", "accent": "Rien versé avant le compromis chez le notaire.", "photo": "banque/site/pack-bancaire-1600.webp", "focus": [0.5, 0.5]},
+    {"role": "cta", "photo": "banque/site/pourquoi-arcades-santa-cruz-1600.webp", "focus": [0.5, 0.5], "titre": "Enregistrez la liste", "texte": "Pack Achat Immobilier : nous faisons vérifier chaque point par le notaire, avant que vous payiez.", "action": "Écrivez-nous ACHAT en message privé"}
+  ]
+}
