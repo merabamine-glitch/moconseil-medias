@@ -395,6 +395,10 @@ def titre_texte(s, A, couv, lmax=W - 2 * M, t_couv=84, t_int=70, coul_titre=None
             y, _ = bloc(dc, x, y + 10, s["titre2"], "titre", t_couv if couv else t_int, A["accent"], lmax, 1.12, 4, 50)
         filet(dc, x, y + 22, 110, A["accent"], 4)
         y += 22 + 4
+        if s.get("sous_titre"):
+            # sous-titre en gras, entre le titre et le texte (16/12/2026)
+            y, _ = bloc(dc, x, y + 40, s["sous_titre"], "moyen", 40, ct, lmax, 1.3, 3, 30)
+            y -= 10
         if s.get("texte"):
             y, _ = bloc(dc, x, y + 40, s["texte"], "leger", 36 if couv else 38, cx, lmax, 1.45, 8, 28)
         if s.get("accent"):
@@ -802,7 +806,8 @@ def g_couverture_haut(s, i, n, opts):
     img = ph.convert("RGBA")
     d = ImageDraw.Draw(img)
     A = dict(AMBIANCES["nuit"], accent=C["or_clair"], titre=C["blanc"], texte=C["pierre"])
-    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), 70, 430, "haut")
+    yt = s.get("y_texte", (70, 430))
+    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), yt[0], yt[1], "haut")
     for e in s.get("etiquettes", []):
         # petite pastille dorée posée sur la photo (ex. « En Europe » sous la tour Eiffel)
         f = police("moyen", e.get("taille", 30))

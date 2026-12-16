@@ -25,6 +25,7 @@
     "banque/drive/alger-compagnie-algerienne-tour.jpg",
     "banque/drive/avion-air-algerie-nuit.jpg",
     "banque/drive/immeuble-balcons-verts.jpg",
+    "banque/drive/bureaux-verre-ciel-bleu.jpg",
     "banque/drive/chambre-fenetre-lumiere-doree.jpg",
     "banque/drive/famille-allee-palmiers.jpg",
     "banque/drive/mains-jointes.jpg"
@@ -36,7 +37,11 @@
       "titre": "Qui sommes-nous ?",
       "texte": "Nos équipes sont présentes en Europe et en Algérie.",
       "taille": 92,
-      "sans_compteur": true
+      "sans_compteur": true,
+      "y_texte": [
+        150,
+        470
+      ]
     },
     {
       "numero": "",
@@ -48,13 +53,14 @@
       "focus": [
         0.6,
         0.55
-      ]
+      ],
+      "accent": "Restez chez vous, nous gérons le reste."
     },
     {
       "gabarit": "plein-cadre",
       "numero": "1",
       "surtitre": "Votre société",
-      "titre": "Créer votre société en Algérie, sans forcément y vivre.",
+      "titre": "Créer votre société en Algérie, à distance.",
       "texte": "Seul (EURL) ou à plusieurs (SARL) : vous signez la procuration, nous menons les démarches.",
       "photo": "banque/drive/alger-compagnie-algerienne-tour.jpg",
       "focus": [
@@ -64,7 +70,7 @@
     },
     {
       "numero": "2",
-      "total": 3,
+      "total": 4,
       "surtitre": "Votre retour",
       "titre": "Préparer votre retour définitif.",
       "texte": "CCR, déménagement, voiture : un calendrier complet, étape par étape.",
@@ -88,28 +94,39 @@
       ]
     },
     {
-      "numero": "",
-      "total": 1,
-      "surtitre": "Et aussi",
-      "titre": "Et bien d'autres services.",
-      "texte": "Nationalité, succession, compte bancaire, logement, scolarisation, conciergerie, suivi de votre société.",
-      "accent": "10 packs, un seul interlocuteur.",
-      "photo": "banque/drive/chambre-fenetre-lumiere-doree.jpg",
+      "numero": "4",
+      "total": 4,
+      "surtitre": "Votre compte",
+      "titre": "Ouvrir un compte bancaire à distance.",
+      "texte": "Compte en devises EUR ou USD : nous choisissons avec vous la banque et le bon circuit, par procuration, par courrier ou en agence en France.",
+      "photo": "banque/drive/bureaux-verre-ciel-bleu.jpg",
       "focus": [
-        0.4,
-        0.35
+        0.5,
+        0.6
       ]
     },
     {
-      "gabarit": "plein-cadre",
+      "surtitre": "Et aussi",
+      "titre": "Et bien d'autres services.",
+      "texte": "Nationalité, succession, logement, scolarisation, conciergerie, suivi de votre société.",
+      "accent": "10 packs, un seul interlocuteur.",
+      "photo": "banque/drive/chambre-fenetre-lumiere-doree.jpg",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "gabarit": "plein-cadre"
+    },
+    {
+      "numero": "",
+      "total": 1,
       "titre": "Notre engagement",
-      "taille": 84,
+      "sous_titre": "Un seul interlocuteur, du début à la fin.",
       "texte": "Nous vous disons ce qui est possible, comment et dans quels délais indicatifs. Puis nous agissons.",
-      "accent": "Un seul interlocuteur, du début à la fin.",
       "photo": "banque/drive/famille-allee-palmiers.jpg",
       "focus": [
         0.5,
-        0.5
+        0.42
       ]
     },
     {
@@ -121,7 +138,8 @@
       "focus": [
         0.6,
         0.35
-      ]
+      ],
+      "gabarit": "plein-cadre"
     }
   ]
 }
