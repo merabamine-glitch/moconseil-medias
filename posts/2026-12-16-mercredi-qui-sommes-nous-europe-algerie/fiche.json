@@ -25,6 +25,7 @@
     "banque/drive/alger-compagnie-algerienne-tour.jpg",
     "banque/drive/avion-air-algerie-nuit.jpg",
     "banque/drive/immeuble-balcons-verts.jpg",
+    "banque/drive/chambre-fenetre-lumiere-doree.jpg",
     "banque/drive/famille-allee-palmiers.jpg",
     "banque/drive/mains-jointes.jpg"
   ],
@@ -32,29 +33,17 @@
     {
       "gabarit": "couverture-haut",
       "photo": "banque/ia/qsn-couverture-eiffel-maqam.jpg",
-      "surtitre": "Qui sommes-nous ?",
-      "titre": "Nos équipes sont présentes",
-      "titre2": "en Europe et en Algérie.",
-      "taille": 66,
-      "etiquettes": [
-        {
-          "texte": "En Europe",
-          "x": 178,
-          "y": 1090
-        },
-        {
-          "texte": "En Algérie",
-          "x": 915,
-          "y": 1090
-        }
-      ]
+      "titre": "Qui sommes-nous ?",
+      "texte": "Nos équipes sont présentes en Europe et en Algérie.",
+      "taille": 92,
+      "sans_compteur": true
     },
     {
       "numero": "",
       "total": 1,
-      "surtitre": "Ici et là-bas",
-      "titre": "Vous vivez ici. Notre équipe agit pour vous là-bas.",
-      "texte": "En Europe, nous suivons votre dossier. En Algérie, nous agissons sur place, par procuration spéciale.",
+      "surtitre": "Notre mission",
+      "titre": "Vos projets sont en Algérie, votre vie est en Europe.",
+      "texte": "Nous sommes là pour faire le lien, et agir sur le terrain pour vous.",
       "photo": "banque/ia/appel-video-europe-alger.jpg",
       "focus": [
         0.6,
@@ -65,7 +54,7 @@
       "gabarit": "plein-cadre",
       "numero": "1",
       "surtitre": "Votre société",
-      "titre": "Créer votre société en Algérie, sans y vivre.",
+      "titre": "Créer votre société en Algérie, sans forcément y vivre.",
       "texte": "Seul (EURL) ou à plusieurs (SARL) : vous signez la procuration, nous menons les démarches.",
       "photo": "banque/drive/alger-compagnie-algerienne-tour.jpg",
       "focus": [
@@ -101,25 +90,37 @@
     {
       "numero": "",
       "total": 1,
-      "surtitre": "Notre engagement",
-      "titre": "Un seul interlocuteur, du début à la fin.",
-      "texte": "Nous vous disons ce qui est possible, comment et dans quels délais indicatifs. Puis nous agissons.",
-      "photo": "banque/drive/famille-allee-palmiers.jpg",
+      "surtitre": "Et aussi",
+      "titre": "Et bien d'autres services.",
+      "texte": "Nationalité, succession, compte bancaire, logement, scolarisation, conciergerie, suivi de votre société.",
+      "accent": "10 packs, un seul interlocuteur.",
+      "photo": "banque/drive/chambre-fenetre-lumiere-doree.jpg",
       "focus": [
-        0.5,
-        0.45
+        0.4,
+        0.35
       ]
     },
     {
       "gabarit": "plein-cadre",
+      "titre": "Notre engagement",
+      "taille": 84,
+      "texte": "Nous vous disons ce qui est possible, comment et dans quels délais indicatifs. Puis nous agissons.",
+      "accent": "Un seul interlocuteur, du début à la fin.",
+      "photo": "banque/drive/famille-allee-palmiers.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
       "role": "cta",
       "titre": "Un projet en Algérie ?",
-      "texte": "Vous restez chez vous, nos équipes agissent en Europe et en Algérie.",
+      "texte": "Vous restez chez vous pendant que nous gérons le reste sur place.",
       "action": "Écrivez-nous PROJET en message privé",
       "photo": "banque/drive/mains-jointes.jpg",
       "focus": [
         0.6,
-        0.4
+        0.35
       ]
     }
   ]

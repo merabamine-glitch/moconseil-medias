@@ -817,7 +817,8 @@ def g_couverture_haut(s, i, n, opts):
         for ch in t:
             d.text((xx, y0 + 14), ch, font=f, fill=C["or_clair"]); xx += f.getlength(ch) + 4
     logo(img, M, H - 150, 190, "clair")
-    compteur(d, i, n, C["blanc"])
+    if not s.get("sans_compteur"):
+        compteur(d, i, n, C["blanc"])
     if n > 1 and i == 1:
         swipe(d, C["blanc"])
     return img
