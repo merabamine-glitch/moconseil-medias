@@ -55,6 +55,9 @@ AMBIANCES = {
     # Olive profond (10/12/2026) : même principe que marine_profond, pour varier sans quitter la charte.
     "olive_profond": dict(fond=hx("46543B"), fond_bas=hx("131A11"), titre=C["blanc"], texte=C["pierre"],
                           accent=C["or_clair"], logo="clair"),
+    # Or profond (16/12/2026, demande d'Amine : « dégradés de couleurs (or) ») : même principe, dans les ors de la charte.
+    "or_profond": dict(fond=hx("86672A"), fond_bas=hx("2A1E09"), titre=C["blanc"], texte=C["pierre"],
+                       accent=C["or_clair"], logo="clair"),
 }
 
 # ---------------------------------------------------------------- polices
@@ -792,6 +795,20 @@ def g_pleine_photo(s, i, n, opts):
         swipe(d, C["blanc"])
     return img
 
+def g_couverture_haut(s, i, n, opts):
+    """Couverture dont la photo (déjà composée, 1080 × 1350) porte un dégradé sombre en haut :
+    texte en haut, logo en bas à gauche. Créé le 16/12/2026 pour le montage tour Eiffel / Maqam Echahid."""
+    ph = recadrer(ouvrir_photo(s["photo"]), W, H, *s.get("focus", (0.5, 0.5)))
+    img = ph.convert("RGBA")
+    d = ImageDraw.Draw(img)
+    A = dict(AMBIANCES["nuit"], accent=C["or_clair"], titre=C["blanc"], texte=C["pierre"])
+    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), 70, 420, "haut")
+    logo(img, M, H - 150, 190, "clair")
+    compteur(d, i, n, C["blanc"])
+    if n > 1 and i == 1:
+        swipe(d, C["blanc"])
+    return img
+
 def g_bande(s, i, n, opts):
     """Gabarit historique de la charte : photo traitée + bande sombre bronze ou nuit.
     Au plus une fois sur quatre publications."""
@@ -833,7 +850,7 @@ def g_bande(s, i, n, opts):
 GABARITS = {
     "pierre": g_pierre, "zellige": g_zellige, "etapes": g_etapes, "vrai-faux": g_vrai_faux,
     "actualite": g_actualite, "question": g_question, "chiffre": g_chiffre,
-    "pleine-photo": g_pleine_photo, "bande": g_bande,
+    "pleine-photo": g_pleine_photo, "bande": g_bande, "couverture-haut": g_couverture_haut,
 }
 
 # ---------------------------------------------------------------- vidéo
