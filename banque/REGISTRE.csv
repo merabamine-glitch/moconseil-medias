@@ -8,7 +8,7 @@ banque/site/hero-2-front-de-mer-1600.webp,"Alger, boulevard du front de mer","Ph
 banque/site/nos-packs-hero-1600.webp,Visuel packs (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-24
 banque/site/pack-bancaire-1600.webp,Banque (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-24
 banque/site/pack-conciergerie-1600.webp,Conciergerie (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-11-05
-banque/site/pack-creation-immeuble-1600.webp,"Immeuble, création de société (photo du site)","Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-16
+banque/site/pack-creation-immeuble-1600.webp,"Immeuble, création de société (photo du site)","Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-11-19
 banque/site/pack-nationalite-drapeau-1600.webp,Drapeau algérien,"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",
 banque/site/pack-patrimoine-immobilier-1600.webp,Patrimoine immobilier (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-13
 banque/site/pack-residence-1600.webp,"Résidence, logement (photo du site)","Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-13
@@ -19,8 +19,8 @@ banque/site/pack-suivi-comptabilite-1600.webp,Comptabilité (photo du site),"Pho
 banque/site/pourquoi-arcades-santa-cruz-1600.webp,"Oran, Santa Cruz vu d'une arche","Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-24
 banque/site/ressources-livres-1600.webp,"Livres, ressources (photo du site)","Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-24
 banque/site/temoignages-feedback-1600.webp,Retours clients (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",
-banque/site/theme-entreprendre-900.webp,Thème entreprendre (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-16
-banque/site/theme-installation-900.webp,Thème installation (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-16
+banque/site/theme-entreprendre-900.webp,Thème entreprendre (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-20
+banque/site/theme-installation-900.webp,Thème installation (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",
 banque/site/theme-patrimoine-900.webp,Thème patrimoine (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",2026-12-24
 banque/site/theme-presence-900.webp,Thème présence (photo du site),"Photo du site moconseildz.com (licences vérifiées lors de la refonte : Unsplash, Pexels ou photo d'Amine)",
 banque/amine/dossier-bancaire-documents.jpg,"Mains sur des documents administratifs, calculatrice et carnet (dossier bancaire)",Fournie par Amine - libre de droit,2026-12-17
@@ -70,3 +70,10 @@ outils/video/public/img/t-immobilier.jpg,"Patio d'une demeure algérienne, arcad
 outils/video/public/img/px-immeuble.jpg,"Balcons d'immeuble en verre, ciel bleu",Banque du dépôt (licence vérifiée lors de l'ajout),2026-12-16
 banque/ia/qsn-couverture-eiffel-maqam.jpg,"Montage : homme face à la tour Eiffel, femme voilée face au Maqam Echahid, coucher de soleil","Image générée par Amine (16/12/2026), montage Claude",2026-12-16
 banque/ia/appel-video-europe-alger.jpg,Homme de dos en appel vidéo avec une femme voilée à Alger,"Image générée par Amine (16/12/2026), montage Claude",2026-12-16
+banque/drive/alger-compagnie-algerienne-tour.jpg,"Alger, immeuble de la Compagnie algérienne (tour, drapeau, agence CPA)","Pexels, Adel Krim (licence Pexels), Drive › 1 - Algérie (pexels-adel-krim-226042583-12012613.jpg)",2026-12-16
+banque/drive/avion-air-algerie-nuit.jpg,"Avion d'Air Algérie au sol, de nuit","Pexels, Zakari BK (licence Pexels), Drive › 1 - Algérie (pexels-zakari-bk-2153985805-36044588.jpg)",2026-12-16
+banque/drive/immeuble-balcons-verts.jpg,Façade jaune à balcons verts,"Pexels, Nascimento Vieira (licence Pexels), Drive › 4 - Vie quotidienne (pexels-nascimento-vieira-455892312-15578088.jpg)",2026-12-16
+banque/drive/mains-jointes.jpg,"Deux mains jointes, fond gris","Pexels, RocketMann (licence Pexels), Drive › 3 - Démarches (pexels-rocketmann-prod-9486685.jpg)",2026-12-16
+banque/drive/famille-allee-palmiers.jpg,"Famille de dos main dans la main, allée de palmiers","Pexels (licence Pexels), Drive › 4 - Vie quotidienne (pexels-487841669-17020622.jpg)",2026-12-16
+banque/drive/chambre-fenetre-lumiere-doree.jpg,"Chambre, fenêtre sur immeubles, lumière dorée","Pexels, Kate Filatova (licence Pexels), Drive › 4 - Vie quotidienne (pexels-kate-filatova-1861817299-30688040.jpg)",2026-12-16
+banque/drive/bureaux-verre-ciel-bleu.jpg,"Bureaux vitrés, ciel bleu, arbres","Pexels, Harry Shelton (licence Pexels), Drive › 3 - Démarches (pexels-harry-shelton-39376662-7240134.jpg)",2026-12-16
