@@ -18,31 +18,43 @@
     "quoi": "Une équipe de chaque côté de la Méditerranée",
     "que_faire": "Écrire PROJET en message privé"
   },
-  "sources": "Images 1 et 2 générées par Amine (16/12/2026), montage Claude ; autres photos de la banque (REGISTRE.csv).",
+  "sources": "Images 1 et 2 générées par Amine (16/12/2026), montage Claude ; slides 3 à 7 : Drive › Banque photos (Pexels), jamais publiées.",
   "photos": [
     "banque/ia/qsn-couverture-eiffel-maqam.jpg",
     "banque/ia/appel-video-europe-alger.jpg",
-    "banque/site/pack-creation-immeuble-1600.webp",
-    "banque/site/theme-installation-900.webp",
-    "outils/video/public/img/px-immeuble.jpg",
-    "banque/site/theme-entreprendre-900.webp"
+    "banque/drive/alger-compagnie-algerienne-tour.jpg",
+    "banque/drive/avion-air-algerie-nuit.jpg",
+    "banque/drive/immeuble-balcons-verts.jpg",
+    "banque/drive/famille-allee-palmiers.jpg",
+    "banque/drive/mains-jointes.jpg"
   ],
   "slides": [
     {
       "gabarit": "couverture-haut",
       "photo": "banque/ia/qsn-couverture-eiffel-maqam.jpg",
-      "surtitre": "Votre projet en Algérie, depuis l'Europe",
-      "titre": "Une équipe en Europe,",
-      "titre2": "une équipe en Algérie.",
-      "taille": 72
+      "surtitre": "Qui sommes-nous ?",
+      "titre": "Nos équipes sont présentes",
+      "titre2": "en Europe et en Algérie.",
+      "taille": 66,
+      "etiquettes": [
+        {
+          "texte": "En Europe",
+          "x": 178,
+          "y": 1090
+        },
+        {
+          "texte": "En Algérie",
+          "x": 915,
+          "y": 1090
+        }
+      ]
     },
     {
       "numero": "",
       "total": 1,
-      "surtitre": "Qui sommes-nous ?",
-      "titre": "Nous sommes présents en Europe et en Algérie.",
-      "texte": "Une équipe de chaque côté de la Méditerranée : en Europe, nous suivons votre dossier ; en Algérie, nous agissons sur place.",
-      "accent": "Vous, vous restez chez vous.",
+      "surtitre": "Ici et là-bas",
+      "titre": "Vous vivez ici. Notre équipe agit pour vous là-bas.",
+      "texte": "En Europe, nous suivons votre dossier. En Algérie, nous agissons sur place, par procuration spéciale.",
       "photo": "banque/ia/appel-video-europe-alger.jpg",
       "focus": [
         0.6,
@@ -50,15 +62,14 @@
       ]
     },
     {
+      "gabarit": "plein-cadre",
       "numero": "1",
-      "total": 3,
       "surtitre": "Votre société",
-      "titre": "Créer votre société en Algérie.",
-      "texte": "Sans y vivre : vous signez une procuration spéciale, notre équipe sur place mène les démarches.",
-      "accent": "Seul (EURL) ou à plusieurs (SARL).",
-      "photo": "banque/site/pack-creation-immeuble-1600.webp",
+      "titre": "Créer votre société en Algérie, sans y vivre.",
+      "texte": "Seul (EURL) ou à plusieurs (SARL) : vous signez la procuration, nous menons les démarches.",
+      "photo": "banque/drive/alger-compagnie-algerienne-tour.jpg",
       "focus": [
-        0.5,
+        0.6,
         0.4
       ]
     },
@@ -67,37 +78,49 @@
       "total": 3,
       "surtitre": "Votre retour",
       "titre": "Préparer votre retour définitif.",
-      "texte": "Le certificat de changement de résidence (CCR), le déménagement, la voiture : un calendrier complet, étape par étape.",
+      "texte": "CCR, déménagement, voiture : un calendrier complet, étape par étape.",
       "accent": "Pour arriver sans mauvaise surprise.",
-      "photo": "banque/site/theme-installation-900.webp",
+      "photo": "banque/drive/avion-air-algerie-nuit.jpg",
       "focus": [
         0.5,
+        0.62
+      ]
+    },
+    {
+      "gabarit": "plein-cadre",
+      "numero": "3",
+      "surtitre": "Votre achat",
+      "titre": "Acheter un bien en Algérie.",
+      "texte": "Titre, hypothèques, héritiers : tout est vérifié par le notaire avant que vous payiez.",
+      "photo": "banque/drive/immeuble-balcons-verts.jpg",
+      "focus": [
+        0.7,
         0.5
       ]
     },
     {
-      "numero": "3",
-      "total": 3,
-      "surtitre": "Votre achat",
-      "titre": "Acheter un bien en Algérie.",
-      "texte": "Titre de propriété, hypothèques, héritiers : chaque point vérifié par le notaire avant que vous payiez.",
-      "accent": "Vous payez une fois tout vérifié.",
-      "photo": "outils/video/public/img/px-immeuble.jpg",
+      "numero": "",
+      "total": 1,
+      "surtitre": "Notre engagement",
+      "titre": "Un seul interlocuteur, du début à la fin.",
+      "texte": "Nous vous disons ce qui est possible, comment et dans quels délais indicatifs. Puis nous agissons.",
+      "photo": "banque/drive/famille-allee-palmiers.jpg",
       "focus": [
         0.5,
-        0.4
+        0.45
       ]
     },
     {
+      "gabarit": "plein-cadre",
       "role": "cta",
-      "photo": "banque/site/theme-entreprendre-900.webp",
-      "focus": [
-        0.5,
-        0.3
-      ],
       "titre": "Un projet en Algérie ?",
-      "texte": "Vous restez chez vous, nous agissons sur place. Une équipe en Europe, une équipe en Algérie.",
-      "action": "Écrivez-nous PROJET en message privé"
+      "texte": "Vous restez chez vous, nos équipes agissent en Europe et en Algérie.",
+      "action": "Écrivez-nous PROJET en message privé",
+      "photo": "banque/drive/mains-jointes.jpg",
+      "focus": [
+        0.6,
+        0.4
+      ]
     }
   ]
 }

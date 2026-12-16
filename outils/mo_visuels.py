@@ -802,11 +802,74 @@ def g_couverture_haut(s, i, n, opts):
     img = ph.convert("RGBA")
     d = ImageDraw.Draw(img)
     A = dict(AMBIANCES["nuit"], accent=C["or_clair"], titre=C["blanc"], texte=C["pierre"])
-    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), 70, 420, "haut")
+    poser(img, titre_texte(s, A, True, t_couv=s.get("taille", 74)), 70, 430, "haut")
+    for e in s.get("etiquettes", []):
+        # petite pastille dorée posée sur la photo (ex. « En Europe » sous la tour Eiffel)
+        f = police("moyen", e.get("taille", 30))
+        t = typo(e["texte"]).upper()
+        tw = f.getlength(t) + 4 * len(t)
+        x0 = int(e["x"] - tw / 2 - 30); y0 = int(e["y"])
+        voile = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(voile).rounded_rectangle([x0, y0, x0 + tw + 60, y0 + 64], radius=32, fill=(58, 40, 12, 200))
+        img.alpha_composite(voile)
+        d = ImageDraw.Draw(img)
+        xx = x0 + 30
+        for ch in t:
+            d.text((xx, y0 + 14), ch, font=f, fill=C["or_clair"]); xx += f.getlength(ch) + 4
     logo(img, M, H - 150, 190, "clair")
     compteur(d, i, n, C["blanc"])
     if n > 1 and i == 1:
         swipe(d, C["blanc"])
+    return img
+
+def g_plein_cadre(s, i, n, opts):
+    """Photo plein cadre aux couleurs d'origine ; ombre et dégradé doré sur la moitié gauche,
+    texte posé dessus (16/12/2026, demande d'Amine : alterner avec la photo fondue en haut)."""
+    ph = recadrer(ouvrir_photo(s["photo"]), W, H, *s.get("focus", (0.5, 0.5))).convert("RGB")
+    a = np.asarray(ph).astype(np.float32)
+    xx = np.linspace(0, 1, W)[None, :, None]
+    yy = np.linspace(0, 1, H)[:, None, None]
+    debut, fin = s.get("degrade", (0.40, 0.80))
+    t = np.clip((xx - debut) / (fin - debut), 0, 1)
+    opac = 0.90 * (1 - t * t * (3 - 2 * t))                      # dégradé doré : couvre la moitié gauche, puis s'efface
+    ombre = 0.18 + 0.30 * np.clip((yy - 0.6) / 0.4, 0, 1)        # ombre légère, plus forte en bas
+    haut = np.array([118, 86, 32], np.float32)[None, None, :]
+    bas = np.array([34, 24, 8], np.float32)[None, None, :]
+    or_ = haut * (1 - yy) + bas * yy
+    a = a * (1 - ombre)
+    a = a * (1 - opac) + or_ * opac
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    A = dict(AMBIANCES["or_profond"])
+    lmax = int(W * s.get("largeur_texte", 0.55))
+    if s.get("role") == "cta":
+        def dessin(c, dc, y):
+            filet(dc, M, y, 120, A["accent"], 4)
+            y += 50
+            y, _ = bloc(dc, M, y, s.get("titre", ""), "titre", 72, A["titre"], lmax, 1.14, 4, 54)
+            y += 30
+            if s.get("texte"):
+                y, _ = bloc(dc, M, y, s["texte"], "leger", 34, A["texte"], lmax, 1.45, 6, 28)
+                y += 44
+            action = typo(s.get("action", ""))
+            f = police("moyen", 30)
+            tw = f.getlength(action)
+            dc.rounded_rectangle([M, y, M + tw + 64, y + 78], radius=39, fill=A["accent"])
+            dc.text((M + 32, y + 19), action, font=f, fill=(42, 30, 10))
+            return y + 78
+        poser(img, dessin, 200, H - 330, "centre")
+        lh = logo(img, M, H - 300, 250, "clair")
+        d.text((M, H - 300 + lh + 22), typo("Le trait d’union avec votre Algérie"), font=police("titre_ital", 30), fill=A["texte"])
+        compteur(d, i, n, C["pierre"])
+        return img
+    num = str(s.get("numero", ""))
+    y0 = 150
+    if num:
+        d.text((M - 10, 70), num, font=police("titre", 260), fill=C["or_clair"])
+        y0 = 400
+    poser(img, titre_texte(s, A, False, lmax=lmax, t_int=s.get("taille", 62)), y0, H - 170, "centre" if not num else "haut")
+    compteur(d, i, n, C["pierre"])
+    poignee(d, C["pierre"])
     return img
 
 def g_bande(s, i, n, opts):
@@ -850,7 +913,7 @@ def g_bande(s, i, n, opts):
 GABARITS = {
     "pierre": g_pierre, "zellige": g_zellige, "etapes": g_etapes, "vrai-faux": g_vrai_faux,
     "actualite": g_actualite, "question": g_question, "chiffre": g_chiffre,
-    "pleine-photo": g_pleine_photo, "bande": g_bande, "couverture-haut": g_couverture_haut,
+    "pleine-photo": g_pleine_photo, "bande": g_bande, "couverture-haut": g_couverture_haut, "plein-cadre": g_plein_cadre,
 }
 
 # ---------------------------------------------------------------- vidéo
