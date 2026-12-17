@@ -3,7 +3,7 @@ Instagram et Facebook : pas de post dans le fil, les stories à la une « Nos se
 Ne pas cocher « contenu généré par IA ». Lieu : Alger.
 
 === TIKTOK (mode photo, 12 images, dans cet ordre) ===
-nos-services-tiktok-00-couverture.jpg, puis nos-services-story-01 à 11.
+nos-services-tiktok-00-couverture.jpg, nos-services-story-01-creation-societe.jpg, nos-services-tiktok-02-nationalite.jpg (à la place de la story 02, dont la photo sert de couverture), puis nos-services-story-03 à 11.
 
 TITRE TIKTOK
 Projet en Algérie depuis l'Europe : nos 10 services
@@ -40,4 +40,4 @@ Appel découverte gratuit : moconseildz.com
 LinkedIn : épingler le post en haut de la page (⋯ › Épingler en haut de la page) ; l'ajouter à la section « Sélection » du profil personnel.
 TikTok : épingler à la place d'un des 3 posts épinglés actuels (proposition : « Signé ≠ propriétaire »).
 
-IMAGES : photos d'Amine (banque/amine), couverture : place de Notre-Dame d'Afrique la nuit (Drive › Banque photos › 1 - Algérie, IMG_20260620_205223.jpg). Aucune image générée.
+IMAGES : photos d'Amine (banque/amine). Couverture (refaite le 17/12 à la demande d'Amine) : jardin et Mémorial du Martyr, titre « Nos 10 services en Algérie, à distance ». Page Nationalité : drapeau algérien (banque/site/pack-nationalite-drapeau-1600.webp, jamais publié). Aucune image générée.

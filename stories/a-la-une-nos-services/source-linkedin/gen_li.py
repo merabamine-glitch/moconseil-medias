@@ -46,15 +46,36 @@ def bloc(s, th, top):
             f'<p style="margin: 0; max-width: {s.get("pw", s["w"])}px; font-weight: 500; font-size: 42px; line-height: 1.38; color: {th["main"]}; text-shadow: {th["ombre"]}">{s["texte"]}</p></div>')
 
 def couverture(h):
-    # Place de Notre-Dame d'Afrique la nuit : ciel bleu nuit en haut, texte blanc
-    th = SOMBRE
-    top = 250 if h == 1920 else 130
-    cadre = "right: 84px; width: 760px; align-items: flex-end; text-align: right" if h == 1920 else "left: 84px; width: 912px"
-    b = img("couverture-nda-place-nuit.jpg", "50% 50%", h)
-    b += (f'<div data-texte style="position: absolute; top: {top}px; {cadre}; display: flex; flex-direction: column; gap: 28px">'
-          f'<p style="margin: 0; font-weight: 700; font-size: 32px; letter-spacing: 5px; text-transform: uppercase; color: {th["acc"]}; text-shadow: {th["ombre"]}">Vous vivez en Europe ?</p>'
-          f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 104px; line-height: 1.06; color: #FFFFFF; text-shadow: {th["ombre"]}">Votre projet en Algérie, nos 10&nbsp;services</h1>'
+    # Jardin d'Alger et Mémorial du Martyr : texte sombre dans les nuages, à droite du palmier
+    th = CLAIR
+    top = 250 if h == 1920 else 90
+    pos = "40% 50%"
+    tsz = 100 if h == 1920 else 84
+    larg = 760 if h == 1920 else 700
+    b = img("nationalite-maqam.jpg", pos, h)
+    b += (f'<div data-texte style="position: absolute; top: {top}px; right: 84px; width: {larg}px; align-items: flex-end; text-align: right; display: flex; flex-direction: column; gap: 28px">'
+          f'<p style="margin: 0; font-weight: 700; font-size: 32px; letter-spacing: 5px; text-transform: uppercase; color: {th["sur"]}; text-shadow: {th["ombre"]}">Vous vivez en Europe ?</p>'
+          f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: {tsz}px; line-height: 1.06; color: {th["main"]}; text-shadow: {th["ombre"]}">Nos 10 services en Algérie, à&nbsp;distance</h1>'
           f'<div style="width: 120px; height: 5px; background: {th["acc"]}"></div></div>')
+    return page(b, h=h)
+
+GRAIN = None
+def nationalite_drapeau(h, pill):
+    # Photo du drapeau en haut (sans agrandissement), fondue dans le bleu nuit ; texte blanc dessous
+    th = SOMBRE
+    ph = 960 if h == 1920 else 700
+    b = (f'<img src="{src_local("couverture-drapeau.jpg")}" alt="" style="position: absolute; left: 0; top: 0; width: 1080px; height: {ph}px; object-fit: cover; object-position: 47% 40%">'
+         f'<div style="position: absolute; left: 0; right: 0; top: 0; height: {ph + 2}px; background: linear-gradient(180deg, rgba(15,27,45,0) 0%, rgba(15,27,45,0) 55%, rgba(15,27,45,0.55) 78%, rgba(15,27,45,0.9) 92%, #0F1B2D 100%)"></div>'
+         f'<div style="position: absolute; left: 0; right: 0; top: {ph}px; bottom: 0; background: #0F1B2D"></div>')
+    top = ph + (60 if h == 1920 else 20)
+    b += (f'<div data-texte style="position: absolute; top: {top}px; left: 84px; width: 912px; display: flex; flex-direction: column; gap: 26px">'
+          f'<p style="margin: 0; font-weight: 700; font-size: 28px; letter-spacing: 5px; text-transform: uppercase; color: {th["sur"]}">Pack 2</p>'
+          f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 84px; line-height: 1.08; color: #FFFFFF">Reconnaissance de nationalité</h1>'
+          f'<div style="width: 120px; height: 5px; background: {th["acc"]}"></div>'
+          f'<p style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.38; color: #F4EFE6">Faire reconnaître votre nationalité algérienne, et celle de vos enfants.</p></div>')
+    if pill:
+        b += ('<div style="position: absolute; left: 84px; right: 84px; top: 1560px; display: flex">'
+              '<div style="padding: 22px 36px; border-radius: 999px; background: #E9CF8E; color: #0F1B2D; font-weight: 500; font-size: 32px; line-height: 1.2">Écrivez-nous <span style="font-weight: 700">NATIONALITÉ</span> en message privé</div></div>')
     return page(b, h=h)
 
 def fin_li():
@@ -77,9 +98,13 @@ if __name__ == "__main__":
     open(os.path.join(out, "00-couverture.html"), "w").write(couverture(H_LI))
     for s in S:
         if s.get("cta"): continue
+        if s["id"] == "02-nationalite":
+            open(os.path.join(out, s["id"] + ".html"), "w").write(nationalite_drapeau(H_LI, False)); continue
         s2 = dict(s); s2.update(LI.get(s["id"], {}))
         open(os.path.join(out, s["id"] + ".html"), "w").write(page(img(s2["img"], s2.get("lpos", s2["pos"]), H_LI, s2.get("zoom")) + bloc(s2, s2["th"], s2["top"])))
     open(os.path.join(out, "11-parlons-en.html"), "w").write(fin_li())
     tk = os.path.join(ICI, "render_tk"); os.makedirs(tk, exist_ok=True)
+    for f in os.listdir(tk): os.remove(os.path.join(tk, f))
     open(os.path.join(tk, "00-couverture-tiktok.html"), "w").write(couverture(1920))
+    open(os.path.join(tk, "02-nationalite-tiktok.html"), "w").write(nationalite_drapeau(1920, True))
     print("ok")
