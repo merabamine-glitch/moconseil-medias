@@ -61,21 +61,21 @@ def couverture(h):
 
 GRAIN = None
 def nationalite_drapeau(h, pill):
-    # Photo du drapeau en haut (sans agrandissement), fondue dans le bleu nuit ; texte blanc dessous
+    # Photo du drapeau en plein cadre ; texte blanc sur la bande verte, au-dessus du croissant
     th = SOMBRE
-    ph = 960 if h == 1920 else 700
-    b = (f'<img src="{src_local("couverture-drapeau.jpg")}" alt="" style="position: absolute; left: 0; top: 0; width: 1080px; height: {ph}px; object-fit: cover; object-position: 47% 40%">'
-         f'<div style="position: absolute; left: 0; right: 0; top: 0; height: {ph + 2}px; background: linear-gradient(180deg, rgba(15,27,45,0) 0%, rgba(15,27,45,0) 55%, rgba(15,27,45,0.55) 78%, rgba(15,27,45,0.9) 92%, #0F1B2D 100%)"></div>'
-         f'<div style="position: absolute; left: 0; right: 0; top: {ph}px; bottom: 0; background: #0F1B2D"></div>')
-    top = ph + (60 if h == 1920 else 20)
-    b += (f'<div data-texte style="position: absolute; top: {top}px; left: 84px; width: 912px; display: flex; flex-direction: column; gap: 26px">'
-          f'<p style="margin: 0; font-weight: 700; font-size: 28px; letter-spacing: 5px; text-transform: uppercase; color: {th["sur"]}">Pack 2</p>'
-          f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 84px; line-height: 1.08; color: #FFFFFF">Reconnaissance de nationalité</h1>'
-          f'<div style="width: 120px; height: 5px; background: {th["acc"]}"></div>'
-          f'<p style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.38; color: #F4EFE6">Faire reconnaître votre nationalité algérienne, et celle de vos enfants.</p></div>')
+    if h == 1920:
+        W = round(1600 * 1920 / 1067); left = -round(475 * 1920 / 1067); hh = 1920; top = 300; ts = 80; larg = 660; tl = 130; ttop = 262; fs = 40
+    else:
+        k = 1.75; W = round(1600 * k); hh = round(1067 * k); left = -round(775 * k - 540); top = -round((hh - 1350) * 0.12) ; ts = 76; larg = 600; tl = 120; ttop = 192; fs = 36
+    b = f'<img src="{src_local("couverture-drapeau.jpg")}" alt="" style="position: absolute; left: {left}px; top: {0 if h == 1920 else top}px; width: {W}px; height: {hh}px">'
+    b += (f'<div data-texte style="position: absolute; top: {ttop}px; left: {tl}px; width: {larg}px; display: flex; flex-direction: column; gap: 24px">'
+          f'<p style="margin: 0; font-weight: 700; font-size: 28px; letter-spacing: 5px; text-transform: uppercase; color: #FFFFFF; text-shadow: {th["ombre"]}">Pack 2</p>'
+          f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: {ts}px; line-height: 1.08; color: #FFFFFF; text-shadow: {th["ombre"]}">Reconnaissance de nationalité</h1>'
+          f'<div style="width: 120px; height: 5px; background: #FFFFFF"></div>'
+          f'<p style="margin: 0; font-weight: 500; font-size: {fs}px; line-height: 1.38; color: #FFFFFF; text-shadow: {th["ombre"]}">Faire reconnaître votre nationalité algérienne, et celle de vos enfants.</p></div>')
     if pill:
         b += ('<div style="position: absolute; left: 84px; right: 84px; top: 1560px; display: flex">'
-              '<div style="padding: 22px 36px; border-radius: 999px; background: #E9CF8E; color: #0F1B2D; font-weight: 500; font-size: 32px; line-height: 1.2">Écrivez-nous <span style="font-weight: 700">NATIONALITÉ</span> en message privé</div></div>')
+              '<div style="padding: 22px 36px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-weight: 500; font-size: 32px; line-height: 1.2; box-shadow: 0 6px 24px rgba(0,0,0,0.25)">Écrivez-nous <span style="color: #E9CF8E; font-weight: 700">NATIONALITÉ</span> en message privé</div></div>')
     return page(b, h=h)
 
 def fin_li():
