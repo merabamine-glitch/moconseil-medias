@@ -1,0 +1,5 @@
+LI["01-creation-societe"] = dict(top=90, lpos="50% 0%")
+LI["02-nationalite"] = dict(top=90, align="left", left=330, w=660, pw=560)
+LI["03-suivi-societe"] = dict(top=90, zoom=(1.3, 1.0, 0.0), left=300, w=700, pw=480)
+LI["04-logement"] = dict(top=90, zoom=(1.25, 0.0, 0.0), w=680, pw=640)
+LI["07-succession"] = dict(top=90, zoom=(1.3, 0.0, 0.0), w=540, pw=520, ts=80)
