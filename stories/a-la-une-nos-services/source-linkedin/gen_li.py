@@ -52,8 +52,8 @@ def couverture(h):
     pos = "40% 50%"
     tsz = 100 if h == 1920 else 84
     larg = 760 if h == 1920 else 700
-    b = img("nationalite-maqam.jpg", pos, h)
-    b += (f'<div data-texte style="position: absolute; top: {top}px; right: 84px; width: {larg}px; align-items: flex-end; text-align: right; display: flex; flex-direction: column; gap: 28px">'
+    b = img("projet-jardin.jpg", "60% 40%", h)
+    b += (f'<div data-texte style="position: absolute; top: {top}px; left: {(1080 - larg) // 2}px; width: {larg}px; align-items: center; text-align: center; display: flex; flex-direction: column; gap: 28px">'
           f'<p style="margin: 0; font-weight: 700; font-size: 32px; letter-spacing: 5px; text-transform: uppercase; color: {th["sur"]}; text-shadow: {th["ombre"]}">Vous vivez en Europe ?</p>'
           f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: {tsz}px; line-height: 1.06; color: {th["main"]}; text-shadow: {th["ombre"]}">Nos 10 services en Algérie, à&nbsp;distance</h1>'
           f'<div style="width: 120px; height: 5px; background: {th["acc"]}"></div></div>')
@@ -78,7 +78,7 @@ def nationalite_drapeau(h, pill):
               '<div style="padding: 22px 36px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-weight: 500; font-size: 32px; line-height: 1.2; box-shadow: 0 6px 24px rgba(0,0,0,0.25)">Écrivez-nous <span style="color: #E9CF8E; font-weight: 700">NATIONALITÉ</span> en message privé</div></div>')
     return page(b, h=h)
 
-def fin_li():
+def fin_li(tiktok=False):
     th = CLAIR
     b = img("projet-jardin.jpg", "60% 40%", H_LI)
     b += (f'<div data-texte style="position: absolute; top: 110px; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">'
@@ -88,7 +88,8 @@ def fin_li():
           f'<div style="width: 120px; height: 5px; background: {th["acc"]}"></div>'
           f'<h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 104px; line-height: 1.05; color: {th["main"]}; text-shadow: {th["ombre"]}">Parlons-en !</h1></div>')
     b += ('<div style="position: absolute; left: 0; right: 0; top: 1060px; display: flex; justify-content: center">'
-          '<div style="padding: 26px 44px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-weight: 500; font-size: 34px; line-height: 1.3; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,0.25)">Appel découverte gratuit<br><span style="color: #E9CF8E; font-weight: 700">moconseildz.com</span></div></div>')
+          '<div style="padding: 26px 44px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-weight: 500; font-size: 34px; line-height: 1.3; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,0.25)">Appel découverte gratuit<br><span style="color: #E9CF8E; font-weight: 700">moconseildz.com</span></div></div>') if not tiktok else ('<div style="position: absolute; left: 0; right: 0; top: 1060px; display: flex; justify-content: center">'
+          '<div style="padding: 26px 44px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-weight: 500; font-size: 34px; line-height: 1.3; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,0.25)">Écrivez-nous <span style="color: #E9CF8E; font-weight: 700">PROJET</span><br>en message privé</div></div>')
     return page(b)
 
 if __name__ == "__main__":
@@ -98,13 +99,10 @@ if __name__ == "__main__":
     open(os.path.join(out, "00-couverture.html"), "w").write(couverture(H_LI))
     for s in S:
         if s.get("cta"): continue
-        if s["id"] == "02-nationalite":
-            open(os.path.join(out, s["id"] + ".html"), "w").write(nationalite_drapeau(H_LI, False)); continue
         s2 = dict(s); s2.update(LI.get(s["id"], {}))
         open(os.path.join(out, s["id"] + ".html"), "w").write(page(img(s2["img"], s2.get("lpos", s2["pos"]), H_LI, s2.get("zoom")) + bloc(s2, s2["th"], s2["top"])))
     open(os.path.join(out, "11-parlons-en.html"), "w").write(fin_li())
     tk = os.path.join(ICI, "render_tk"); os.makedirs(tk, exist_ok=True)
     for f in os.listdir(tk): os.remove(os.path.join(tk, f))
-    open(os.path.join(tk, "00-couverture-tiktok.html"), "w").write(couverture(1920))
-    open(os.path.join(tk, "02-nationalite-tiktok.html"), "w").write(nationalite_drapeau(1920, True))
+    open(os.path.join(tk, "11-parlons-en-tiktok.html"), "w").write(fin_li(True))
     print("ok")
